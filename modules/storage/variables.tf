@@ -29,3 +29,9 @@ variable "log_retention_days" {
     error_message = "log_retention_days doit être supérieur à 30 (transition STANDARD_IA à 30 jours)."
   }
 }
+
+variable "create_bucket_with_cli" {
+  description = "Créer le bucket via l'AWS CLI (contournement SCP AWS Academy Learner Lab). false sur un compte classique."
+  type        = bool
+  default     = false
+}

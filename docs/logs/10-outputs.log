@@ -1,0 +1,11 @@
+alb_url = "http://cloud5-dev-alb-852629715.us-east-1.elb.amazonaws.com"
+asg_name = "cloud5-dev-asg"
+availability_zones = tolist([
+  "us-east-1a",
+  "us-east-1b",
+])
+db_endpoint = "cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com:3306"
+db_secret_arn = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-SKg9Gl"
+s3_bucket = "cloud5-dev-assets-147511049041"
+target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/085d15011670b569"
+vpc_id = "vpc-0871c6b9b9ac27131"

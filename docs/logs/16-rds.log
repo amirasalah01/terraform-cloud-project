@@ -1,0 +1,20 @@
+------------------------------------------
+|           DescribeDBInstances          |
++--------------+-------------------------+
+|  AccesPublic |  False                  |
+|  Chiffre     |  True                   |
+|  Classe      |  db.t3.micro            |
+|  DB          |  cloud5-dev-db          |
+|  Etat        |  available              |
+|  Moteur      |  mysql                  |
+|  MultiAZ     |  False                  |
+|  SubnetGroup |  cloud5-dev-db-subnets  |
++--------------+-------------------------+
+--------------------------------------------
+|            DescribeDBInstances           |
++-------------+----------------------------+
+|     AZ      |          Subnet            |
++-------------+----------------------------+
+|  us-east-1a |  subnet-0b8df4261261b6e1c  |
+|  us-east-1b |  subnet-08b6e5a1f767c62e3  |
++-------------+----------------------------+

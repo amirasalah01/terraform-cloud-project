@@ -1,0 +1,8 @@
+﻿$ Resolve-DnsName cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com
+  -> 10.20.22.223  (adresse privée du subnet DB 10.20.21.0/24 / 10.20.22.0/24)
+
+$ Test-NetConnection cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com -Port 3306   (depuis Internet)
+  TcpTestSucceeded : False
+
+$ timeout 8 bash -c '</dev/tcp/cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com/3306'
+Connexion impossible (timeout) -> base NON accessible depuis Internet : OK

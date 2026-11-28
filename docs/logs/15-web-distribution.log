@@ -1,0 +1,11 @@
+URL : http://cloud5-dev-alb-852629715.us-east-1.elb.amazonaws.com
+Requête  1 -> i-0eeb051d5e3ac17e4 us-east-1a
+Requête  2 -> i-0d46b8d6c3d4a1861 us-east-1b
+Requête  3 -> i-0d46b8d6c3d4a1861 us-east-1b
+Requête  4 -> i-0eeb051d5e3ac17e4 us-east-1a
+Requête  5 -> i-0eeb051d5e3ac17e4 us-east-1a
+Requête  6 -> i-0d46b8d6c3d4a1861 us-east-1b
+Requête  7 -> i-0eeb051d5e3ac17e4 us-east-1a
+Requête  8 -> i-0d46b8d6c3d4a1861 us-east-1b
+Requête  9 -> i-0eeb051d5e3ac17e4 us-east-1a
+Requête 10 -> i-0eeb051d5e3ac17e4 us-east-1a

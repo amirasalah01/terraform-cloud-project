@@ -23,3 +23,6 @@ log_retention_days = 60
 
 create_iam_role                = false
 existing_instance_profile_name = "LabInstanceProfile"
+
+# Learner Lab : SCP bloquant s3:GetBucketObjectLockConfiguration -> création via CLI.
+s3_create_bucket_with_cli = true

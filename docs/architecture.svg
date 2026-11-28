@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334155"/></marker>
+  </defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="600" y="36" text-anchor="middle" font-size="24" font-weight="700" fill="#1b365d">Architecture cible — cloud5 (AWS us-east-1)</text>
+
+  <!-- Internet -->
+  <rect x="520" y="56" width="160" height="40" rx="20" fill="#e2e8f0" stroke="#475569"/>
+  <text x="600" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#0f172a">Internet / Utilisateurs</text>
+
+  <!-- Region / VPC -->
+  <rect x="40" y="116" width="900" height="680" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-dasharray="6 4"/>
+  <text x="56" y="138" font-size="13" fill="#475569">Région us-east-1</text>
+  <rect x="60" y="148" width="860" height="636" rx="10" fill="#f0f7ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="76" y="170" font-size="14" font-weight="700" fill="#1d4ed8">VPC 10.20.0.0/16</text>
+
+  <!-- IGW -->
+  <rect x="540" y="136" width="120" height="30" rx="4" fill="#7c3aed"/>
+  <text x="600" y="156" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">Internet Gateway</text>
+  <line x1="600" y1="96" x2="600" y2="134" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- AZ columns -->
+  <rect x="80" y="182" width="400" height="590" rx="8" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+  <text x="96" y="202" font-size="13" font-weight="600" fill="#334155">Zone de disponibilité A (us-east-1a)</text>
+  <rect x="500" y="182" width="400" height="590" rx="8" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+  <text x="516" y="202" font-size="13" font-weight="600" fill="#334155">Zone de disponibilité B (us-east-1b)</text>
+
+  <!-- Public subnets -->
+  <rect x="96" y="214" width="368" height="110" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="108" y="234" font-size="13" font-weight="600" fill="#166534">Subnet public A — 10.20.1.0/24</text>
+  <rect x="516" y="214" width="368" height="110" rx="6" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="528" y="234" font-size="13" font-weight="600" fill="#166534">Subnet public B — 10.20.2.0/24</text>
+  <rect x="120" y="270" width="120" height="40" rx="4" fill="#ea580c"/>
+  <text x="180" y="295" text-anchor="middle" font-size="13" fill="#fff" font-weight="600">NAT Gateway</text>
+
+  <!-- ALB spanning -->
+  <rect x="300" y="250" width="400" height="50" rx="6" fill="#8b5cf6" stroke="#5b21b6"/>
+  <text x="500" y="272" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Application Load Balancer</text>
+  <text x="500" y="290" text-anchor="middle" font-size="12" fill="#ede9fe">SG-ALB : 80/443 depuis 0.0.0.0/0 · health check /health</text>
+  <line x1="600" y1="166" x2="560" y2="248" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- App subnets -->
+  <rect x="96" y="352" width="368" height="170" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="108" y="372" font-size="13" font-weight="600" fill="#1e40af">Subnet privé App A — 10.20.11.0/24</text>
+  <rect x="516" y="352" width="368" height="170" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="528" y="372" font-size="13" font-weight="600" fill="#1e40af">Subnet privé App B — 10.20.12.0/24</text>
+  <rect x="150" y="410" width="240" height="70" rx="6" fill="#f97316"/>
+  <text x="270" y="438" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">EC2 t3.micro (nginx)</text>
+  <text x="270" y="460" text-anchor="middle" font-size="12" fill="#fff">AL2023 · IMDSv2 · EBS chiffré</text>
+  <rect x="570" y="410" width="240" height="70" rx="6" fill="#f97316"/>
+  <text x="690" y="438" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">EC2 t3.micro (nginx)</text>
+  <text x="690" y="460" text-anchor="middle" font-size="12" fill="#fff">AL2023 · IMDSv2 · EBS chiffré</text>
+  <rect x="130" y="392" width="700" height="108" rx="10" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="8 5"/>
+  <text x="480" y="512" text-anchor="middle" font-size="12" font-weight="600" fill="#c2410c">Auto Scaling Group (min 2 / max 4, Target Tracking CPU 50 %) — SG-App : 80 depuis SG-ALB</text>
+  <line x1="440" y1="300" x2="300" y2="408" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="560" y1="300" x2="680" y2="408" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M150 445 C 100 445, 100 300, 118 295" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="58" y="380" font-size="11" fill="#c2410c" transform="rotate(-90 58 380)">sortie via NAT</text>
+
+  <!-- DB subnets -->
+  <rect x="96" y="560" width="368" height="190" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="108" y="580" font-size="13" font-weight="600" fill="#92400e">Subnet privé DB A — 10.20.21.0/24</text>
+  <rect x="516" y="560" width="368" height="190" rx="6" fill="#fef3c7" stroke="#d97706"/>
+  <text x="528" y="580" font-size="13" font-weight="600" fill="#92400e">Subnet privé DB B — 10.20.22.0/24</text>
+  <rect x="150" y="620" width="240" height="80" rx="6" fill="#2563eb"/>
+  <text x="270" y="650" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">RDS MySQL 8.0 (primaire)</text>
+  <text x="270" y="672" text-anchor="middle" font-size="12" fill="#fff">db.t3.micro · chiffré · non public</text>
+  <rect x="570" y="620" width="240" height="80" rx="6" fill="#93c5fd" stroke="#2563eb" stroke-dasharray="6 4"/>
+  <text x="690" y="650" text-anchor="middle" font-size="14" fill="#1e3a8a" font-weight="700">Standby Multi-AZ</text>
+  <text x="690" y="672" text-anchor="middle" font-size="12" fill="#1e3a8a">(prod uniquement)</text>
+  <line x1="270" y1="480" x2="270" y2="618" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="690" y1="480" x2="330" y2="618" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+  <text x="480" y="740" text-anchor="middle" font-size="12" font-weight="600" fill="#92400e">DB Subnet Group — SG-DB : 3306 depuis SG-App · aucune route Internet</text>
+
+  <!-- Side services -->
+  <rect x="960" y="150" width="210" height="90" rx="8" fill="#16a34a"/>
+  <text x="1065" y="178" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">S3 assets / logs</text>
+  <text x="1065" y="198" text-anchor="middle" font-size="11" fill="#fff">privé · versioning · SSE</text>
+  <text x="1065" y="216" text-anchor="middle" font-size="11" fill="#fff">cycle de vie · logs ALB</text>
+  <rect x="960" y="260" width="210" height="90" rx="8" fill="#15803d"/>
+  <text x="1065" y="288" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">S3 état Terraform</text>
+  <text x="1065" y="308" text-anchor="middle" font-size="11" fill="#fff">KMS · versioning · .tflock</text>
+  <text x="1065" y="326" text-anchor="middle" font-size="11" fill="#fff">dev / test / prod séparés</text>
+  <rect x="960" y="370" width="210" height="70" rx="8" fill="#dc2626"/>
+  <text x="1065" y="398" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">Secrets Manager</text>
+  <text x="1065" y="418" text-anchor="middle" font-size="11" fill="#fff">identifiants RDS générés</text>
+  <rect x="960" y="460" width="210" height="70" rx="8" fill="#be123c"/>
+  <text x="1065" y="488" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">IAM</text>
+  <text x="1065" y="508" text-anchor="middle" font-size="11" fill="#fff">profil EC2 moindre privilège</text>
+  <rect x="960" y="560" width="210" height="190" rx="8" fill="#0f172a"/>
+  <text x="1065" y="590" text-anchor="middle" font-size="14" fill="#fff" font-weight="700">CI/CD GitHub Actions</text>
+  <text x="1065" y="616" text-anchor="middle" font-size="12" fill="#cbd5e1">fmt -check</text>
+  <text x="1065" y="636" text-anchor="middle" font-size="12" fill="#cbd5e1">init · validate</text>
+  <text x="1065" y="656" text-anchor="middle" font-size="12" fill="#cbd5e1">plan → artefact</text>
+  <text x="1065" y="676" text-anchor="middle" font-size="12" fill="#cbd5e1">apply dev (main)</text>
+  <text x="1065" y="696" text-anchor="middle" font-size="12" fill="#fbbf24">test / prod :</text>
+  <text x="1065" y="714" text-anchor="middle" font-size="12" fill="#fbbf24">approbation manuelle</text>
+  <line x1="958" y1="650" x2="922" y2="650" stroke="#334155" stroke-width="2" marker-end="url(#a)"/>
+</svg>

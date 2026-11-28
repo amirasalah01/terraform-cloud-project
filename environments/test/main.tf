@@ -53,6 +53,8 @@ module "storage" {
   environment        = var.environment
   force_destroy      = var.environment != "prod"
   log_retention_days = var.log_retention_days
+
+  create_bucket_with_cli = var.s3_create_bucket_with_cli
 }
 
 module "security" {

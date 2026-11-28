@@ -1,0 +1,15 @@
+$ aws s3api get-public-access-block --bucket cloud5-dev-assets-147511049041
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+$ aws s3api get-bucket-lifecycle-configuration --bucket cloud5-dev-assets-147511049041
+[
+    "alb-logs-expiration",
+    "backups-archive",
+    "noncurrent-versions-cleanup"
+]
