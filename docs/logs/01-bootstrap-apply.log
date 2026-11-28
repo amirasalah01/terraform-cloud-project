@@ -1,0 +1,169 @@
+data.aws_caller_identity.current: Reading...
+data.aws_caller_identity.current: Read complete after 0s [id=147511049041]
+terraform_data.state_bucket[0]: Refreshing state... [id=ecb32f8d-4203-afa2-ac97-303807979733]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+-/+ destroy and then create replacement
+ <= read (data resources)
+
+Terraform will perform the following actions:
+
+  # data.aws_iam_policy_document.state will be read during apply
+  # (config refers to values not yet known)
+ <= data "aws_iam_policy_document" "state" {
+      + id            = (known after apply)
+      + json          = (known after apply)
+      + minified_json = (known after apply)
+
+      + statement {
+          + actions   = [
+              + "s3:*",
+            ]
+          + effect    = "Deny"
+          + resources = [
+              + (known after apply),
+              + (known after apply),
+            ]
+          + sid       = "DenyInsecureTransport"
+
+          + condition {
+              + test     = "Bool"
+              + values   = [
+                  + "false",
+                ]
+              + variable = "aws:SecureTransport"
+            }
+
+          + principals {
+              + identifiers = [
+                  + "*",
+                ]
+              + type        = "*"
+            }
+        }
+    }
+
+  # aws_s3_bucket_lifecycle_configuration.state will be created
+  + resource "aws_s3_bucket_lifecycle_configuration" "state" {
+      + bucket                                 = (known after apply)
+      + expected_bucket_owner                  = (known after apply)
+      + id                                     = (known after apply)
+      + transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      + rule {
+          + id     = "old-state-versions"
+          + status = "Enabled"
+            # (1 unchanged attribute hidden)
+
+          + filter {
+                # (1 unchanged attribute hidden)
+            }
+
+          + noncurrent_version_expiration {
+              + noncurrent_days = 90
+            }
+        }
+    }
+
+  # aws_s3_bucket_ownership_controls.state will be created
+  + resource "aws_s3_bucket_ownership_controls" "state" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+  # aws_s3_bucket_policy.state will be created
+  + resource "aws_s3_bucket_policy" "state" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+      + policy = (known after apply)
+    }
+
+  # aws_s3_bucket_public_access_block.state will be created
+  + resource "aws_s3_bucket_public_access_block" "state" {
+      + block_public_acls       = true
+      + block_public_policy     = true
+      + bucket                  = (known after apply)
+      + id                      = (known after apply)
+      + ignore_public_acls      = true
+      + restrict_public_buckets = true
+    }
+
+  # aws_s3_bucket_server_side_encryption_configuration.state will be created
+  + resource "aws_s3_bucket_server_side_encryption_configuration" "state" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + rule {
+          + bucket_key_enabled = true
+
+          + apply_server_side_encryption_by_default {
+              + sse_algorithm     = "aws:kms"
+                # (1 unchanged attribute hidden)
+            }
+        }
+    }
+
+  # aws_s3_bucket_versioning.state will be created
+  + resource "aws_s3_bucket_versioning" "state" {
+      + bucket = (known after apply)
+      + id     = (known after apply)
+
+      + versioning_configuration {
+          + mfa_delete = (known after apply)
+          + status     = "Enabled"
+        }
+    }
+
+  # terraform_data.state_bucket[0] is tainted, so must be replaced
+-/+ resource "terraform_data" "state_bucket" {
+      ~ id     = "ecb32f8d-4203-afa2-ac97-303807979733" -> (known after apply)
+      ~ output = "cloud5-tfstate-147511049041" -> (known after apply)
+        # (1 unchanged attribute hidden)
+    }
+
+Plan: 7 to add, 0 to change, 1 to destroy.
+
+Changes to Outputs:
+  + state_bucket = (known after apply)
+terraform_data.state_bucket[0]: Destroying... [id=ecb32f8d-4203-afa2-ac97-303807979733]
+terraform_data.state_bucket[0]: Destruction complete after 0s
+terraform_data.state_bucket[0]: Creating...
+terraform_data.state_bucket[0]: Provisioning with 'local-exec'...
+terraform_data.state_bucket[0] (local-exec): Executing: ["bash" "-c" "aws s3api head-bucket --bucket cloud5-tfstate-147511049041 2>/dev/null || aws s3api create-bucket --bucket cloud5-tfstate-147511049041 --region us-east-1 "]
+terraform_data.state_bucket[0] (local-exec): {
+terraform_data.state_bucket[0] (local-exec):     "BucketArn": "arn:aws:s3:::cloud5-tfstate-147511049041",
+terraform_data.state_bucket[0] (local-exec):     "BucketRegion": "us-east-1",
+terraform_data.state_bucket[0] (local-exec):     "AccessPointAlias": false
+terraform_data.state_bucket[0] (local-exec): }
+terraform_data.state_bucket[0]: Creation complete after 2s [id=47a0f225-8752-9e2d-c633-bc732fdd3139]
+data.aws_iam_policy_document.state: Reading...
+aws_s3_bucket_ownership_controls.state: Creating...
+aws_s3_bucket_public_access_block.state: Creating...
+aws_s3_bucket_server_side_encryption_configuration.state: Creating...
+aws_s3_bucket_versioning.state: Creating...
+data.aws_iam_policy_document.state: Read complete after 0s [id=748273220]
+aws_s3_bucket_public_access_block.state: Creation complete after 0s [id=cloud5-tfstate-147511049041]
+aws_s3_bucket_ownership_controls.state: Creation complete after 0s [id=cloud5-tfstate-147511049041]
+aws_s3_bucket_policy.state: Creating...
+aws_s3_bucket_server_side_encryption_configuration.state: Creation complete after 1s [id=cloud5-tfstate-147511049041]
+aws_s3_bucket_policy.state: Creation complete after 1s [id=cloud5-tfstate-147511049041]
+aws_s3_bucket_versioning.state: Creation complete after 2s [id=cloud5-tfstate-147511049041]
+aws_s3_bucket_lifecycle_configuration.state: Creating...
+aws_s3_bucket_lifecycle_configuration.state: Still creating... [00m10s elapsed]
+aws_s3_bucket_lifecycle_configuration.state: Still creating... [00m20s elapsed]
+aws_s3_bucket_lifecycle_configuration.state: Still creating... [00m30s elapsed]
+aws_s3_bucket_lifecycle_configuration.state: Still creating... [00m40s elapsed]
+aws_s3_bucket_lifecycle_configuration.state: Still creating... [00m50s elapsed]
+aws_s3_bucket_lifecycle_configuration.state: Creation complete after 57s [id=cloud5-tfstate-147511049041]
+
+Apply complete! Resources: 7 added, 0 changed, 1 destroyed.
+
+Outputs:
+
+state_bucket = "cloud5-tfstate-147511049041"

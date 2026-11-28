@@ -1,0 +1,98 @@
+module.database.random_password.master: Refreshing state... [id=none]
+module.storage.data.aws_elb_service_account.this: Reading...
+data.aws_availability_zones.available: Reading...
+module.compute.data.aws_ami.al2023: Reading...
+module.storage.data.aws_caller_identity.current: Reading...
+module.storage.data.aws_region.current: Reading...
+module.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-SKg9Gl]
+module.network.aws_vpc.this: Refreshing state... [id=vpc-0871c6b9b9ac27131]
+module.database.aws_db_parameter_group.this: Refreshing state... [id=cloud5-dev-mysql8]
+module.storage.data.aws_elb_service_account.this: Read complete after 0s [id=127311923021]
+module.storage.data.aws_region.current: Read complete after 0s [id=us-east-1]
+module.storage.data.aws_caller_identity.current: Read complete after 0s [id=147511049041]
+module.storage.terraform_data.bucket[0]: Refreshing state... [id=0cc2f66a-9aae-fe2c-90d9-f63c714dfc3d]
+module.storage.aws_s3_bucket_public_access_block.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+module.storage.aws_s3_bucket_ownership_controls.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+module.storage.aws_s3_bucket_server_side_encryption_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+module.storage.aws_s3_object.readme: Refreshing state... [id=app/README.txt]
+module.storage.data.aws_iam_policy_document.bucket: Reading...
+module.storage.data.aws_iam_policy_document.bucket: Read complete after 0s [id=3467236406]
+module.storage.aws_s3_bucket_versioning.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
+module.storage.aws_s3_bucket_policy.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+module.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-000d209a4fc9822c4]
+module.network.aws_internet_gateway.this: Refreshing state... [id=igw-0d4a942248fe19c3a]
+module.network.aws_subnet.public["0"]: Refreshing state... [id=subnet-088be7b2c592cbad3]
+module.network.aws_subnet.db["1"]: Refreshing state... [id=subnet-08b6e5a1f767c62e3]
+module.network.aws_subnet.db["0"]: Refreshing state... [id=subnet-0b8df4261261b6e1c]
+module.network.aws_route_table.db: Refreshing state... [id=rtb-0a33c2efb7a01699d]
+module.network.aws_subnet.public["1"]: Refreshing state... [id=subnet-019ca5444d829e349]
+module.network.aws_subnet.app["1"]: Refreshing state... [id=subnet-01c50d3cefc513893]
+module.network.aws_subnet.app["0"]: Refreshing state... [id=subnet-03da139f774cfb6cc]
+module.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/085d15011670b569]
+module.security.aws_security_group.alb: Refreshing state... [id=sg-0c26da47a5d1c8676]
+module.security.aws_security_group.app: Refreshing state... [id=sg-06e18d9dc0dada438]
+module.security.aws_security_group.db: Refreshing state... [id=sg-0a7086401f6a13e28]
+module.storage.aws_s3_bucket_lifecycle_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
+module.network.aws_route_table.public: Refreshing state... [id=rtb-0e865d1a570e6c691]
+module.network.aws_eip.nat["0"]: Refreshing state... [id=eipalloc-03ba0f4f675a0e70a]
+module.network.aws_route_table_association.db["0"]: Refreshing state... [id=rtbassoc-0694c8b45e0a2c353]
+module.network.aws_route_table_association.db["1"]: Refreshing state... [id=rtbassoc-02d7b8a728a16dbff]
+module.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-099d3f509b54acea9]
+module.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Refreshing state... [id=sgr-0218a2f91390ff5bf]
+module.database.aws_db_subnet_group.this: Refreshing state... [id=cloud5-dev-db-subnets]
+module.load_balancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/ccaee7e596752dfc]
+module.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-05187bb9551bc9245]
+module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0216081d7f039690f]
+module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-05863df9a89a16e4a]
+module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-03784831892222e68]
+module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0400847511a5e2067]
+module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-00ee8f6172e2093c8]
+module.network.aws_route_table_association.public["0"]: Refreshing state... [id=rtbassoc-077e04bbc09ed91bf]
+module.network.aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-0957bf56d85124a5e]
+module.network.aws_nat_gateway.this["0"]: Refreshing state... [id=nat-09f252656296b6dc9]
+module.database.aws_db_instance.this: Refreshing state... [id=db-OGSMQT3IINSCSHRZ525UO7DSRU]
+module.compute.aws_launch_template.app: Refreshing state... [id=lt-00cb2df1dd3c6199a]
+module.network.aws_route_table.app["0"]: Refreshing state... [id=rtb-0d58bc40393c6076f]
+module.network.aws_route_table.app["1"]: Refreshing state... [id=rtb-0a7fbfab26c032b93]
+module.database.aws_secretsmanager_secret_version.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-SKg9Gl|terraform-20261128221002801600000009]
+module.load_balancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/ccaee7e596752dfc/4ba6568c16c97e79]
+module.network.aws_route_table_association.app["1"]: Refreshing state... [id=rtbassoc-083012a4a70e9aab9]
+module.network.aws_route_table_association.app["0"]: Refreshing state... [id=rtbassoc-0bb0f07488b892d44]
+module.compute.aws_autoscaling_group.app: Refreshing state... [id=cloud5-dev-asg]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.compute.aws_autoscaling_policy.cpu will be created
+  + resource "aws_autoscaling_policy" "cpu" {
+      + arn                     = (known after apply)
+      + autoscaling_group_name  = "cloud5-dev-asg"
+      + enabled                 = true
+      + id                      = (known after apply)
+      + metric_aggregation_type = (known after apply)
+      + name                    = "cloud5-dev-cpu-target"
+      + policy_type             = "TargetTrackingScaling"
+
+      + target_tracking_configuration {
+          + disable_scale_in = false
+          + target_value     = 50
+
+          + predefined_metric_specification {
+              + predefined_metric_type = "ASGAverageCPUUtilization"
+            }
+        }
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "tfplan"
+Releasing state lock. This may take a few moments...

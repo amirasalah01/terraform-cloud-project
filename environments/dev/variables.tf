@@ -152,3 +152,9 @@ variable "existing_instance_profile_name" {
   type        = string
   default     = "LabInstanceProfile"
 }
+
+variable "s3_create_bucket_with_cli" {
+  description = "Créer les buckets via l'AWS CLI (contournement SCP AWS Academy Learner Lab)."
+  type        = bool
+  default     = false
+}

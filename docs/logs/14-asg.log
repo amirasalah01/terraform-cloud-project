@@ -1,0 +1,10 @@
+{
+    "ASG": "cloud5-dev-asg",
+    "Min": 2,
+    "Max": 4,
+    "Desire": 2,
+    "Instances": [
+        "i-0d46b8d6c3d4a1861| us-east-1b| InService| Healthy",
+        "i-0eeb051d5e3ac17e4| us-east-1a| InService| Healthy"
+    ]
+}
