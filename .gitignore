@@ -1,0 +1,26 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+plan.txt
+crash.log
+crash.*.log
+.terraform.tfstate.lock.info
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Fichiers de variables secrètes (jamais versionnés)
+*.secret.tfvars
+secrets.auto.tfvars
+.env
+*.pem
+
+# Divers
+.DS_Store
+Thumbs.db
