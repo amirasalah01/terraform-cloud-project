@@ -1,0 +1,178 @@
+name: Terraform CI/CD
+
+# - Pull Request vers main  : fmt + validate + plan (dev, test, prod) -> plan publié
+# - Push sur main (protégée): plan + apply automatique de dev
+# - Déclenchement manuel     : plan/apply/destroy d'un environnement choisi ;
+#                              test et prod passent par une approbation manuelle
+#                              (GitHub Environments + "Required reviewers").
+on:
+  pull_request:
+    branches: [main]
+    paths: ["modules/**", "environments/**", ".github/workflows/**"]
+  push:
+    branches: [main]
+    paths: ["modules/**", "environments/**", ".github/workflows/**"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Environnement ciblé"
+        type: choice
+        options: [dev, test, prod]
+        default: dev
+      action:
+        description: "Action Terraform"
+        type: choice
+        options: [plan, apply, destroy]
+        default: plan
+
+permissions:
+  contents: read
+  id-token: write # identité fédérée OIDC (compte AWS classique)
+
+concurrency:
+  group: terraform-${{ github.ref }}-${{ inputs.environment || 'all' }}
+  cancel-in-progress: false
+
+env:
+  TF_VERSION: "1.10.5"
+  TF_IN_AUTOMATION: "true"
+  AWS_REGION: us-east-1
+
+jobs:
+  # ------------------------------------------------------------------------ #
+  # 1. Qualité du code : ne nécessite aucun accès Cloud
+  # ------------------------------------------------------------------------ #
+  validate:
+    name: fmt & validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+
+      - name: Installer Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+
+      - name: terraform fmt -check
+        run: terraform fmt -check -recursive -diff
+
+      - name: terraform init & validate (3 environnements)
+        run: |
+          for env in dev test prod; do
+            echo "::group::validate $env"
+            terraform -chdir=environments/$env init -input=false -backend=false
+            terraform -chdir=environments/$env validate
+            echo "::endgroup::"
+          done
+
+  # ------------------------------------------------------------------------ #
+  # 2. Plan par environnement : publié en artefact + résumé du job
+  # ------------------------------------------------------------------------ #
+  plan:
+    name: plan (${{ matrix.environment }})
+    needs: validate
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.environment)) || github.event_name == 'push' && fromJSON('["dev"]') || fromJSON('["dev","test","prod"]') }}
+    defaults:
+      run:
+        working-directory: environments/${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      # Authentification sécurisée : OIDC si un rôle est configuré (recommandé),
+      # sinon secrets du coffre GitHub (cas AWS Academy, session temporaire).
+      - name: Authentification AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_ACCESS_KEY_ID || '' }}
+          aws-secret-access-key: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_SECRET_ACCESS_KEY || '' }}
+          aws-session-token: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_SESSION_TOKEN || '' }}
+
+      - name: terraform init (backend S3)
+        run: terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+
+      - name: terraform validate
+        run: terraform validate
+
+      - name: terraform plan
+        run: |
+          if [ "${{ inputs.action }}" = "destroy" ]; then DESTROY="-destroy"; fi
+          terraform plan -input=false -lock-timeout=120s $DESTROY -out=tfplan
+          terraform show -no-color tfplan > plan.txt
+
+      - name: Publier le plan dans le résumé du job
+        run: |
+          {
+            echo "## Plan Terraform - ${{ matrix.environment }}"
+            echo '```'
+            grep -E '^Plan:|^No changes|will be (created|destroyed|updated|replaced)' plan.txt | head -n 80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Conserver le plan (artefact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: tfplan-${{ matrix.environment }}
+          path: |
+            environments/${{ matrix.environment }}/tfplan
+            environments/${{ matrix.environment }}/plan.txt
+          retention-days: 7
+
+  # ------------------------------------------------------------------------ #
+  # 3. Apply : uniquement depuis main (branche protégée) ou en manuel.
+  #    L'environnement GitHub "test" / "prod" impose une approbation humaine.
+  # ------------------------------------------------------------------------ #
+  apply:
+    name: apply (${{ matrix.environment }})
+    needs: plan
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' ||
+       (github.event_name == 'workflow_dispatch' && inputs.action != 'plan'))
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.environment)) || fromJSON('["dev"]') }}
+    environment: ${{ matrix.environment }} # règles de protection GitHub
+    defaults:
+      run:
+        working-directory: environments/${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ env.TF_VERSION }}
+          terraform_wrapper: false
+
+      - name: Authentification AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-region: ${{ env.AWS_REGION }}
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-access-key-id: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_ACCESS_KEY_ID || '' }}
+          aws-secret-access-key: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_SECRET_ACCESS_KEY || '' }}
+          aws-session-token: ${{ vars.AWS_ROLE_ARN == '' && secrets.AWS_SESSION_TOKEN || '' }}
+
+      - name: Récupérer le plan validé
+        uses: actions/download-artifact@v4
+        with:
+          name: tfplan-${{ matrix.environment }}
+          path: environments/${{ matrix.environment }}
+
+      - name: terraform init
+        run: terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
+
+      - name: terraform apply (plan exact relu)
+        run: terraform apply -input=false -lock-timeout=120s tfplan
