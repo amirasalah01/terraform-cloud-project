@@ -1,0 +1,38 @@
+#!/bin/bash
+# user_data : installe nginx et publie une page identifiant l'instance.
+set -euxo pipefail
+
+dnf -y update
+dnf -y install nginx
+systemctl enable --now nginx
+
+# Métadonnées via IMDSv2 (jeton obligatoire)
+TOKEN=$(curl -sX PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
+md() { curl -s -H "X-aws-ec2-metadata-token: $TOKEN" "http://169.254.169.254/latest/meta-data/$1"; }
+INSTANCE_ID=$(md instance-id)
+AZ=$(md placement/availability-zone)
+PRIVATE_IP=$(md local-ipv4)
+
+cat > /usr/share/nginx/html/index.html <<EOF
+<!DOCTYPE html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>${project_name} - ${environment}</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+ .card{background:#163b5f;padding:40px 60px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+ h1{margin-top:0;color:#ff9900} td{padding:6px 16px} td:first-child{color:#9fc3e7}
+</style></head>
+<body><div class="card">
+<h1>Terraform Cloud Project</h1>
+<table>
+<tr><td>Environnement</td><td><b>${environment}</b></td></tr>
+<tr><td>Host</td><td><b>$(hostname)</b></td></tr>
+<tr><td>Instance ID</td><td><b>$INSTANCE_ID</b></td></tr>
+<tr><td>Zone (AZ)</td><td><b>$AZ</b></td></tr>
+<tr><td>IP privée</td><td><b>$PRIVATE_IP</b></td></tr>
+</table>
+</div></body></html>
+EOF
+
+# Endpoint léger pour le health check
+echo "OK" > /usr/share/nginx/html/health
