@@ -55,6 +55,9 @@ resource "aws_lb_target_group" "app" {
 }
 
 # HTTP : forward vers le Target Group, ou redirection 301 vers HTTPS si TLS.
+# Risque accepte (docs/security-exceptions.md) : pas de domaine ni de certificat ACM en Learner Lab ; redirection HTTPS automatique si un certificat est fourni.
+#trivy:ignore:AVD-AWS-0054
+#trivy:ignore:AWS-0054
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.this.arn
   port              = 80

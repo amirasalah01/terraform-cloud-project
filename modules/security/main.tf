@@ -73,6 +73,9 @@ resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
 }
 
 # Sortie HTTPS/HTTP (mises à jour de paquets via la NAT, API AWS/SSM).
+# Risque accepte (docs/security-exceptions.md) : sortie via NAT uniquement (paquets dnf, SSM), aucune entree depuis Internet.
+#trivy:ignore:AVD-AWS-0104
+#trivy:ignore:AWS-0104
 resource "aws_vpc_security_group_egress_rule" "app_https" {
   security_group_id = aws_security_group.app.id
   description       = "HTTPS sortant (paquets, SSM)"
@@ -82,6 +85,9 @@ resource "aws_vpc_security_group_egress_rule" "app_https" {
   cidr_ipv4         = "0.0.0.0/0"
 }
 
+# Risque accepte (docs/security-exceptions.md) : sortie via NAT uniquement (paquets dnf, SSM), aucune entree depuis Internet.
+#trivy:ignore:AVD-AWS-0104
+#trivy:ignore:AWS-0104
 resource "aws_vpc_security_group_egress_rule" "app_http" {
   security_group_id = aws_security_group.app.id
   description       = "HTTP sortant (depots de paquets)"
