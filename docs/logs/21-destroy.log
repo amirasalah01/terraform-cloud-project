@@ -1,0 +1,1740 @@
+[0m[1mmodule.database.random_password.master: Refreshing state... [id=none][0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_elb_service_account.this: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_region.current: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_caller_identity.current: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_ami.al2023: Reading...[0m[0m
+[0m[1mmodule.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO][0m
+[0m[1mmodule.database.aws_db_parameter_group.this: Refreshing state... [id=cloud5-dev-mysql8][0m
+[0m[1mmodule.network.aws_vpc.this: Refreshing state... [id=vpc-06c054ae7b1bc69b3][0m
+[0m[1mmodule.storage.data.aws_elb_service_account.this: Read complete after 0s [id=127311923021][0m
+[0m[1mmodule.storage.data.aws_region.current: Read complete after 0s [id=us-east-1][0m
+[0m[1mmodule.storage.data.aws_caller_identity.current: Read complete after 0s [id=147511049041][0m
+[0m[1mmodule.storage.terraform_data.bucket[0]: Refreshing state... [id=c0778434-a07d-5a89-9380-d103a93d059b][0m
+[0m[1mmodule.storage.aws_s3_bucket_public_access_block.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.storage.aws_s3_bucket_versioning.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.storage.aws_s3_bucket_ownership_controls.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.storage.aws_s3_bucket_server_side_encryption_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.storage.aws_s3_object.readme: Refreshing state... [id=app/README.txt][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 0s [id=us-east-1][0m
+[0m[1mmodule.storage.data.aws_iam_policy_document.bucket: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_iam_policy_document.bucket: Read complete after 0s [id=3467236406][0m
+[0m[1mmodule.storage.aws_s3_bucket_policy.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-000d209a4fc9822c4][0m
+[0m[1mmodule.network.aws_internet_gateway.this: Refreshing state... [id=igw-00ae240d27dca465a][0m
+[0m[1mmodule.network.aws_route_table.db: Refreshing state... [id=rtb-04987114e27172a8a][0m
+[0m[1mmodule.network.aws_subnet.public["0"]: Refreshing state... [id=subnet-0e29c9a71e715a164][0m
+[0m[1mmodule.network.aws_subnet.app["0"]: Refreshing state... [id=subnet-04b3d0600d149a0c8][0m
+[0m[1mmodule.network.aws_subnet.db["0"]: Refreshing state... [id=subnet-01cdce40646498696][0m
+[0m[1mmodule.network.aws_subnet.app["1"]: Refreshing state... [id=subnet-0ca2451c0cf252eee][0m
+[0m[1mmodule.network.aws_subnet.public["1"]: Refreshing state... [id=subnet-08f3127b42d7fbed1][0m
+[0m[1mmodule.network.aws_subnet.db["1"]: Refreshing state... [id=subnet-02040875e9cedd32c][0m
+[0m[1mmodule.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7][0m
+[0m[1mmodule.security.aws_security_group.app: Refreshing state... [id=sg-0ed32a7d77a466dff][0m
+[0m[1mmodule.security.aws_security_group.db: Refreshing state... [id=sg-078f5fb818290a59a][0m
+[0m[1mmodule.security.aws_security_group.alb: Refreshing state... [id=sg-0904ae3d0327bd707][0m
+[0m[1mmodule.network.aws_route_table.public: Refreshing state... [id=rtb-04228c7cc4b010c55][0m
+[0m[1mmodule.storage.aws_s3_bucket_lifecycle_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041][0m
+[0m[1mmodule.network.aws_eip.nat["0"]: Refreshing state... [id=eipalloc-0e1cdacf0b38643ae][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-0d5a2240cf78ee127][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-06cc7e9ea42ca415d][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0ed61b793eb9a596c][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-02d0448da03b15c43][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Refreshing state... [id=sgr-072b6c9fc1b8fe621][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0c0358aa0fa684a81][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-07bad9b15fc119725][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-0fcef95c385873ada][0m
+[0m[1mmodule.network.aws_route_table_association.db["0"]: Refreshing state... [id=rtbassoc-0fa3a02d1f62d6618][0m
+[0m[1mmodule.compute.aws_launch_template.app: Refreshing state... [id=lt-01676b923d3f4af08][0m
+[0m[1mmodule.network.aws_route_table_association.db["1"]: Refreshing state... [id=rtbassoc-04da421f21da1d2a9][0m
+[0m[1mmodule.network.aws_route_table_association.public["0"]: Refreshing state... [id=rtbassoc-0d6165c3a3e8a69b5][0m
+[0m[1mmodule.network.aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-0429647afac9a9bd3][0m
+[0m[1mmodule.load_balancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6][0m
+[0m[1mmodule.database.aws_db_subnet_group.this: Refreshing state... [id=cloud5-dev-db-subnets][0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Refreshing state... [id=nat-0b5dcd29190f5524e][0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Refreshing state... [id=cloud5-dev-asg][0m
+[0m[1mmodule.network.aws_route_table.app["1"]: Refreshing state... [id=rtb-0214181977cf256fc][0m
+[0m[1mmodule.network.aws_route_table.app["0"]: Refreshing state... [id=rtb-0fb2d2c6101d8ae5e][0m
+[0m[1mmodule.database.aws_db_instance.this: Refreshing state... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY][0m
+[0m[1mmodule.network.aws_route_table_association.app["1"]: Refreshing state... [id=rtbassoc-0bb4fb98ce759353a][0m
+[0m[1mmodule.network.aws_route_table_association.app["0"]: Refreshing state... [id=rtbassoc-0e74b1022e29311a7][0m
+[0m[1mmodule.load_balancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/765e5044ea7f0bb6/c72196c8a82bfe69][0m
+[0m[1mmodule.database.aws_secretsmanager_secret_version.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO|terraform-20261202011037204400000001][0m
+[0m[1mmodule.compute.aws_autoscaling_policy.cpu: Refreshing state... [id=cloud5-dev-cpu-target][0m
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  [31m-[0m destroy[0m
+
+Terraform will perform the following actions:
+
+[1m  # module.compute.aws_autoscaling_group.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_autoscaling_group" "app" {
+      [31m-[0m[0m arn                              = "arn:aws:autoscaling:us-east-1:147511049041:autoScalingGroup:7e6867d9-982d-42b7-9b25-a47c7163f93e:autoScalingGroupName/cloud5-dev-asg" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zones               = [
+          [31m-[0m[0m "us-east-1a",
+          [31m-[0m[0m "us-east-1b",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m capacity_rebalance               = false [90m-> null[0m[0m
+      [31m-[0m[0m default_cooldown                 = 300 [90m-> null[0m[0m
+      [31m-[0m[0m default_instance_warmup          = 120 [90m-> null[0m[0m
+      [31m-[0m[0m desired_capacity                 = 2 [90m-> null[0m[0m
+      [31m-[0m[0m enabled_metrics                  = [] [90m-> null[0m[0m
+      [31m-[0m[0m force_delete                     = false [90m-> null[0m[0m
+      [31m-[0m[0m force_delete_warm_pool           = false [90m-> null[0m[0m
+      [31m-[0m[0m health_check_grace_period        = 120 [90m-> null[0m[0m
+      [31m-[0m[0m health_check_type                = "ELB" [90m-> null[0m[0m
+      [31m-[0m[0m id                               = "cloud5-dev-asg" [90m-> null[0m[0m
+      [31m-[0m[0m ignore_failed_scaling_activities = false [90m-> null[0m[0m
+      [31m-[0m[0m load_balancers                   = [] [90m-> null[0m[0m
+      [31m-[0m[0m max_instance_lifetime            = 0 [90m-> null[0m[0m
+      [31m-[0m[0m max_size                         = 4 [90m-> null[0m[0m
+      [31m-[0m[0m metrics_granularity              = "1Minute" [90m-> null[0m[0m
+      [31m-[0m[0m min_size                         = 2 [90m-> null[0m[0m
+      [31m-[0m[0m name                             = "cloud5-dev-asg" [90m-> null[0m[0m
+      [31m-[0m[0m predicted_capacity               = 0 [90m-> null[0m[0m
+      [31m-[0m[0m protect_from_scale_in            = false [90m-> null[0m[0m
+      [31m-[0m[0m service_linked_role_arn          = "arn:aws:iam::147511049041:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling" [90m-> null[0m[0m
+      [31m-[0m[0m suspended_processes              = [] [90m-> null[0m[0m
+      [31m-[0m[0m target_group_arns                = [
+          [31m-[0m[0m "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m termination_policies             = [] [90m-> null[0m[0m
+      [31m-[0m[0m vpc_zone_identifier              = [
+          [31m-[0m[0m "subnet-04b3d0600d149a0c8",
+          [31m-[0m[0m "subnet-0ca2451c0cf252eee",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m wait_for_capacity_timeout        = "10m" [90m-> null[0m[0m
+      [31m-[0m[0m warm_pool_size                   = 0 [90m-> null[0m[0m
+        [90m# (5 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m availability_zone_distribution {
+          [31m-[0m[0m capacity_distribution_strategy = "balanced-best-effort" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m capacity_reservation_specification {
+          [31m-[0m[0m capacity_reservation_preference = "default" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m instance_refresh {
+          [31m-[0m[0m strategy = "Rolling" [90m-> null[0m[0m
+          [31m-[0m[0m triggers = [] [90m-> null[0m[0m
+
+          [31m-[0m[0m preferences {
+              [31m-[0m[0m auto_rollback                = false [90m-> null[0m[0m
+              [31m-[0m[0m checkpoint_percentages       = [] [90m-> null[0m[0m
+              [31m-[0m[0m max_healthy_percentage       = 100 [90m-> null[0m[0m
+              [31m-[0m[0m min_healthy_percentage       = 50 [90m-> null[0m[0m
+              [31m-[0m[0m scale_in_protected_instances = "Ignore" [90m-> null[0m[0m
+              [31m-[0m[0m skip_matching                = false [90m-> null[0m[0m
+              [31m-[0m[0m standby_instances            = "Ignore" [90m-> null[0m[0m
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            }
+        }
+
+      [31m-[0m[0m launch_template {
+          [31m-[0m[0m id      = "lt-01676b923d3f4af08" [90m-> null[0m[0m
+          [31m-[0m[0m name    = "cloud5-dev-lt-20261202005147338600000005" [90m-> null[0m[0m
+          [31m-[0m[0m version = "1" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m tag {
+          [31m-[0m[0m key                 = "Environment" [90m-> null[0m[0m
+          [31m-[0m[0m propagate_at_launch = true [90m-> null[0m[0m
+          [31m-[0m[0m value               = "dev" [90m-> null[0m[0m
+        }
+      [31m-[0m[0m tag {
+          [31m-[0m[0m key                 = "ManagedBy" [90m-> null[0m[0m
+          [31m-[0m[0m propagate_at_launch = true [90m-> null[0m[0m
+          [31m-[0m[0m value               = "Terraform" [90m-> null[0m[0m
+        }
+      [31m-[0m[0m tag {
+          [31m-[0m[0m key                 = "Name" [90m-> null[0m[0m
+          [31m-[0m[0m propagate_at_launch = true [90m-> null[0m[0m
+          [31m-[0m[0m value               = "cloud5-dev-app" [90m-> null[0m[0m
+        }
+      [31m-[0m[0m tag {
+          [31m-[0m[0m key                 = "Owner" [90m-> null[0m[0m
+          [31m-[0m[0m propagate_at_launch = true [90m-> null[0m[0m
+          [31m-[0m[0m value               = "equipe-cloud5" [90m-> null[0m[0m
+        }
+      [31m-[0m[0m tag {
+          [31m-[0m[0m key                 = "Project" [90m-> null[0m[0m
+          [31m-[0m[0m propagate_at_launch = true [90m-> null[0m[0m
+          [31m-[0m[0m value               = "cloud5" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m traffic_source {
+          [31m-[0m[0m identifier = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+          [31m-[0m[0m type       = "elbv2" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.compute.aws_autoscaling_policy.cpu[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_autoscaling_policy" "cpu" {
+      [31m-[0m[0m arn                       = "arn:aws:autoscaling:us-east-1:147511049041:scalingPolicy:a3aab71c-73fe-4fad-883a-c99972002fa4:autoScalingGroupName/cloud5-dev-asg:policyName/cloud5-dev-cpu-target" [90m-> null[0m[0m
+      [31m-[0m[0m autoscaling_group_name    = "cloud5-dev-asg" [90m-> null[0m[0m
+      [31m-[0m[0m cooldown                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enabled                   = true [90m-> null[0m[0m
+      [31m-[0m[0m estimated_instance_warmup = 0 [90m-> null[0m[0m
+      [31m-[0m[0m id                        = "cloud5-dev-cpu-target" [90m-> null[0m[0m
+      [31m-[0m[0m min_adjustment_magnitude  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m name                      = "cloud5-dev-cpu-target" [90m-> null[0m[0m
+      [31m-[0m[0m policy_type               = "TargetTrackingScaling" [90m-> null[0m[0m
+      [31m-[0m[0m scaling_adjustment        = 0 [90m-> null[0m[0m
+        [90m# (2 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m target_tracking_configuration {
+          [31m-[0m[0m disable_scale_in = false [90m-> null[0m[0m
+          [31m-[0m[0m target_value     = 50 [90m-> null[0m[0m
+
+          [31m-[0m[0m predefined_metric_specification {
+              [31m-[0m[0m predefined_metric_type = "ASGAverageCPUUtilization" [90m-> null[0m[0m
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # module.compute.aws_launch_template.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_launch_template" "app" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:us-east-1:147511049041:launch-template/lt-01676b923d3f4af08" [90m-> null[0m[0m
+      [31m-[0m[0m default_version                      = 1 [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_stop                     = false [90m-> null[0m[0m
+      [31m-[0m[0m disable_api_termination              = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "lt-01676b923d3f4af08" [90m-> null[0m[0m
+      [31m-[0m[0m image_id                             = "ami-000d209a4fc9822c4" [90m-> null[0m[0m
+      [31m-[0m[0m instance_type                        = "t3.micro" [90m-> null[0m[0m
+      [31m-[0m[0m latest_version                       = 1 [90m-> null[0m[0m
+      [31m-[0m[0m name                                 = "cloud5-dev-lt-20261202005147338600000005" [90m-> null[0m[0m
+      [31m-[0m[0m name_prefix                          = "cloud5-dev-lt-" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_names                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m user_data                            = "IyEvYmluL2Jhc2gKIyB1c2VyX2RhdGEgOiBpbnN0YWxsZSBuZ2lueCBldCBwdWJsaWUgdW5lIHBhZ2UgaWRlbnRpZmlhbnQgbCdpbnN0YW5jZS4Kc2V0IC1ldXhvIHBpcGVmYWlsCgpkbmYgLXkgdXBkYXRlCmRuZiAteSBpbnN0YWxsIG5naW54CnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbmdpbngKCiMgTcOpdGFkb25uw6llcyB2aWEgSU1EU3YyIChqZXRvbiBvYmxpZ2F0b2lyZSkKVE9LRU49JChjdXJsIC1zWCBQVVQgImh0dHA6Ly8xNjkuMjU0LjE2OS4yNTQvbGF0ZXN0L2FwaS90b2tlbiIgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbi10dGwtc2Vjb25kczogMzAwIikKbWQoKSB7IGN1cmwgLXMgLUggIlgtYXdzLWVjMi1tZXRhZGF0YS10b2tlbjogJFRPS0VOIiAiaHR0cDovLzE2OS4yNTQuMTY5LjI1NC9sYXRlc3QvbWV0YS1kYXRhLyQxIjsgfQpJTlNUQU5DRV9JRD0kKG1kIGluc3RhbmNlLWlkKQpBWj0kKG1kIHBsYWNlbWVudC9hdmFpbGFiaWxpdHktem9uZSkKUFJJVkFURV9JUD0kKG1kIGxvY2FsLWlwdjQpCgpjYXQgPiAvdXNyL3NoYXJlL25naW54L2h0bWwvaW5kZXguaHRtbCA8PEVPRgo8IURPQ1RZUEUgaHRtbD4KPGh0bWwgbGFuZz0iZnIiPgo8aGVhZD48bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PHRpdGxlPmNsb3VkNSAtIGRldjwvdGl0bGU+CjxzdHlsZT4KIGJvZHl7Zm9udC1mYW1pbHk6QXJpYWwsSGVsdmV0aWNhLHNhbnMtc2VyaWY7YmFja2dyb3VuZDojMGYyYTQ0O2NvbG9yOiNmZmY7ZGlzcGxheTpmbGV4O2FsaWduLWl0ZW1zOmNlbnRlcjtqdXN0aWZ5LWNvbnRlbnQ6Y2VudGVyO2hlaWdodDoxMDB2aDttYXJnaW46MH0KIC5jYXJke2JhY2tncm91bmQ6IzE2M2I1ZjtwYWRkaW5nOjQwcHggNjBweDtib3JkZXItcmFkaXVzOjEycHg7Ym94LXNoYWRvdzowIDhweCAzMHB4IHJnYmEoMCwwLDAsLjQpfQogaDF7bWFyZ2luLXRvcDowO2NvbG9yOiNmZjk5MDB9IHRke3BhZGRpbmc6NnB4IDE2cHh9IHRkOmZpcnN0LWNoaWxke2NvbG9yOiM5ZmMzZTd9Cjwvc3R5bGU+PC9oZWFkPgo8Ym9keT48ZGl2IGNsYXNzPSJjYXJkIj4KPGgxPlRlcnJhZm9ybSBDbG91ZCBQcm9qZWN0PC9oMT4KPHRhYmxlPgo8dHI+PHRkPkVudmlyb25uZW1lbnQ8L3RkPjx0ZD48Yj5kZXY8L2I+PC90ZD48L3RyPgo8dHI+PHRkPkhvc3Q8L3RkPjx0ZD48Yj4kKGhvc3RuYW1lKTwvYj48L3RkPjwvdHI+Cjx0cj48dGQ+SW5zdGFuY2UgSUQ8L3RkPjx0ZD48Yj4kSU5TVEFOQ0VfSUQ8L2I+PC90ZD48L3RyPgo8dHI+PHRkPlpvbmUgKEFaKTwvdGQ+PHRkPjxiPiRBWjwvYj48L3RkPjwvdHI+Cjx0cj48dGQ+SVAgcHJpdsOpZTwvdGQ+PHRkPjxiPiRQUklWQVRFX0lQPC9iPjwvdGQ+PC90cj4KPC90YWJsZT4KPC9kaXY+PC9ib2R5PjwvaHRtbD4KRU9GCgojIEVuZHBvaW50IGzDqWdlciBwb3VyIGxlIGhlYWx0aCBjaGVjawplY2hvICJPSyIgPiAvdXNyL3NoYXJlL25naW54L2h0bWwvaGVhbHRoCg==" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids               = [
+          [31m-[0m[0m "sg-0ed32a7d77a466dff",
+        ] [90m-> null[0m[0m
+        [90m# (6 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m block_device_mappings {
+          [31m-[0m[0m device_name  = "/dev/xvda" [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+
+          [31m-[0m[0m ebs {
+              [31m-[0m[0m delete_on_termination      = "true" [90m-> null[0m[0m
+              [31m-[0m[0m encrypted                  = "true" [90m-> null[0m[0m
+              [31m-[0m[0m iops                       = 0 [90m-> null[0m[0m
+              [31m-[0m[0m throughput                 = 0 [90m-> null[0m[0m
+              [31m-[0m[0m volume_initialization_rate = 0 [90m-> null[0m[0m
+              [31m-[0m[0m volume_size                = 8 [90m-> null[0m[0m
+              [31m-[0m[0m volume_type                = "gp3" [90m-> null[0m[0m
+                [90m# (2 unchanged attributes hidden)[0m[0m
+            }
+        }
+
+      [31m-[0m[0m iam_instance_profile {
+          [31m-[0m[0m name = "LabInstanceProfile" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m metadata_options {
+          [31m-[0m[0m http_endpoint               = "enabled" [90m-> null[0m[0m
+          [31m-[0m[0m http_put_response_hop_limit = 1 [90m-> null[0m[0m
+          [31m-[0m[0m http_tokens                 = "required" [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m monitoring {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m tag_specifications {
+          [31m-[0m[0m resource_type = "instance" [90m-> null[0m[0m
+          [31m-[0m[0m tags          = {
+              [31m-[0m[0m "Environment" = "dev"
+              [31m-[0m[0m "ManagedBy"   = "Terraform"
+              [31m-[0m[0m "Name"        = "cloud5-dev-app"
+              [31m-[0m[0m "Owner"       = "equipe-cloud5"
+              [31m-[0m[0m "Project"     = "cloud5"
+            } [90m-> null[0m[0m
+        }
+      [31m-[0m[0m tag_specifications {
+          [31m-[0m[0m resource_type = "volume" [90m-> null[0m[0m
+          [31m-[0m[0m tags          = {
+              [31m-[0m[0m "Environment" = "dev"
+              [31m-[0m[0m "ManagedBy"   = "Terraform"
+              [31m-[0m[0m "Name"        = "cloud5-dev-app-vol"
+              [31m-[0m[0m "Owner"       = "equipe-cloud5"
+              [31m-[0m[0m "Project"     = "cloud5"
+            } [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.database.aws_db_instance.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_db_instance" "this" {
+      [31m-[0m[0m address                               = "cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m allocated_storage                     = 20 [90m-> null[0m[0m
+      [31m-[0m[0m apply_immediately                     = false [90m-> null[0m[0m
+      [31m-[0m[0m arn                                   = "arn:aws:rds:us-east-1:147511049041:db:cloud5-dev-db" [90m-> null[0m[0m
+      [31m-[0m[0m auto_minor_version_upgrade            = true [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                     = "us-east-1b" [90m-> null[0m[0m
+      [31m-[0m[0m backup_retention_period               = 1 [90m-> null[0m[0m
+      [31m-[0m[0m backup_target                         = "region" [90m-> null[0m[0m
+      [31m-[0m[0m backup_window                         = "03:21-03:51" [90m-> null[0m[0m
+      [31m-[0m[0m ca_cert_identifier                    = "rds-ca-rsa2048-g1" [90m-> null[0m[0m
+      [31m-[0m[0m copy_tags_to_snapshot                 = true [90m-> null[0m[0m
+      [31m-[0m[0m customer_owned_ip_enabled             = false [90m-> null[0m[0m
+      [31m-[0m[0m database_insights_mode                = "standard" [90m-> null[0m[0m
+      [31m-[0m[0m db_name                               = "appdb" [90m-> null[0m[0m
+      [31m-[0m[0m db_subnet_group_name                  = "cloud5-dev-db-subnets" [90m-> null[0m[0m
+      [31m-[0m[0m dedicated_log_volume                  = false [90m-> null[0m[0m
+      [31m-[0m[0m delete_automated_backups              = true [90m-> null[0m[0m
+      [31m-[0m[0m deletion_protection                   = false [90m-> null[0m[0m
+      [31m-[0m[0m domain_dns_ips                        = [] [90m-> null[0m[0m
+      [31m-[0m[0m enabled_cloudwatch_logs_exports       = [] [90m-> null[0m[0m
+      [31m-[0m[0m endpoint                              = "cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com:3306" [90m-> null[0m[0m
+      [31m-[0m[0m engine                                = "mysql" [90m-> null[0m[0m
+      [31m-[0m[0m engine_lifecycle_support              = "open-source-rds-extended-support" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version                        = "8.0" [90m-> null[0m[0m
+      [31m-[0m[0m engine_version_actual                 = "8.0.46-rds.20260908" [90m-> null[0m[0m
+      [31m-[0m[0m hosted_zone_id                        = "Z2R2ITUGPM61AM" [90m-> null[0m[0m
+      [31m-[0m[0m iam_database_authentication_enabled   = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                    = "db-6NOM3MYIIBVHKK4YJNTHKCAABY" [90m-> null[0m[0m
+      [31m-[0m[0m identifier                            = "cloud5-dev-db" [90m-> null[0m[0m
+      [31m-[0m[0m instance_class                        = "db.t3.micro" [90m-> null[0m[0m
+      [31m-[0m[0m iops                                  = 3000 [90m-> null[0m[0m
+      [31m-[0m[0m kms_key_id                            = "arn:aws:kms:us-east-1:147511049041:key/46496468-e87c-4473-b073-3025da1986f4" [90m-> null[0m[0m
+      [31m-[0m[0m latest_restorable_time                = "2026-12-02T01:53:03Z" [90m-> null[0m[0m
+      [31m-[0m[0m license_model                         = "general-public-license" [90m-> null[0m[0m
+      [31m-[0m[0m listener_endpoint                     = [] [90m-> null[0m[0m
+      [31m-[0m[0m maintenance_window                    = "tue:08:08-tue:08:38" [90m-> null[0m[0m
+      [31m-[0m[0m master_user_secret                    = [] [90m-> null[0m[0m
+      [31m-[0m[0m max_allocated_storage                 = 40 [90m-> null[0m[0m
+      [31m-[0m[0m monitoring_interval                   = 0 [90m-> null[0m[0m
+      [31m-[0m[0m multi_az                              = false [90m-> null[0m[0m
+      [31m-[0m[0m network_type                          = "IPV4" [90m-> null[0m[0m
+      [31m-[0m[0m option_group_name                     = "default:mysql-8-0" [90m-> null[0m[0m
+      [31m-[0m[0m parameter_group_name                  = "cloud5-dev-mysql8" [90m-> null[0m[0m
+      [31m-[0m[0m password                              = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m password_wo                           = (write-only attribute) [90m-> null[0m[0m
+      [31m-[0m[0m performance_insights_enabled          = false [90m-> null[0m[0m
+      [31m-[0m[0m performance_insights_retention_period = 0 [90m-> null[0m[0m
+      [31m-[0m[0m port                                  = 3306 [90m-> null[0m[0m
+      [31m-[0m[0m publicly_accessible                   = false [90m-> null[0m[0m
+      [31m-[0m[0m replicas                              = [] [90m-> null[0m[0m
+      [31m-[0m[0m resource_id                           = "db-6NOM3MYIIBVHKK4YJNTHKCAABY" [90m-> null[0m[0m
+      [31m-[0m[0m skip_final_snapshot                   = true [90m-> null[0m[0m
+      [31m-[0m[0m status                                = "available" [90m-> null[0m[0m
+      [31m-[0m[0m storage_encrypted                     = true [90m-> null[0m[0m
+      [31m-[0m[0m storage_throughput                    = 125 [90m-> null[0m[0m
+      [31m-[0m[0m storage_type                          = "gp3" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                  = {
+          [31m-[0m[0m "Name" = "cloud5-dev-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                              = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-db"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m username                              = "dbadmin" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_security_group_ids                = [
+          [31m-[0m[0m "sg-078f5fb818290a59a",
+        ] [90m-> null[0m[0m
+        [90m# (14 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.database.aws_db_parameter_group.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_db_parameter_group" "this" {
+      [31m-[0m[0m arn          = "arn:aws:rds:us-east-1:147511049041:pg:cloud5-dev-mysql8" [90m-> null[0m[0m
+      [31m-[0m[0m description  = "Parametres MySQL cloud5-dev" [90m-> null[0m[0m
+      [31m-[0m[0m family       = "mysql8.0" [90m-> null[0m[0m
+      [31m-[0m[0m id           = "cloud5-dev-mysql8" [90m-> null[0m[0m
+      [31m-[0m[0m name         = "cloud5-dev-mysql8" [90m-> null[0m[0m
+      [31m-[0m[0m skip_destroy = false [90m-> null[0m[0m
+      [31m-[0m[0m tags         = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m parameter {
+          [31m-[0m[0m apply_method = "immediate" [90m-> null[0m[0m
+          [31m-[0m[0m name         = "character_set_server" [90m-> null[0m[0m
+          [31m-[0m[0m value        = "utf8mb4" [90m-> null[0m[0m
+        }
+      [31m-[0m[0m parameter {
+          [31m-[0m[0m apply_method = "immediate" [90m-> null[0m[0m
+          [31m-[0m[0m name         = "require_secure_transport" [90m-> null[0m[0m
+          [31m-[0m[0m value        = "1" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.database.aws_db_subnet_group.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_db_subnet_group" "this" {
+      [31m-[0m[0m arn                     = "arn:aws:rds:us-east-1:147511049041:subgrp:cloud5-dev-db-subnets" [90m-> null[0m[0m
+      [31m-[0m[0m description             = "Subnets prives dedies a la base de donnees" [90m-> null[0m[0m
+      [31m-[0m[0m id                      = "cloud5-dev-db-subnets" [90m-> null[0m[0m
+      [31m-[0m[0m name                    = "cloud5-dev-db-subnets" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_ids              = [
+          [31m-[0m[0m "subnet-01cdce40646498696",
+          [31m-[0m[0m "subnet-02040875e9cedd32c",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m supported_network_types = [
+          [31m-[0m[0m "IPV4",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags                    = {
+          [31m-[0m[0m "Name" = "cloud5-dev-db-subnets"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-db-subnets"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                  = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.database.aws_secretsmanager_secret.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_secretsmanager_secret" "db" {
+      [31m-[0m[0m arn                            = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO" [90m-> null[0m[0m
+      [31m-[0m[0m description                    = "Identifiants de la base RDS cloud5-dev" [90m-> null[0m[0m
+      [31m-[0m[0m force_overwrite_replica_secret = false [90m-> null[0m[0m
+      [31m-[0m[0m id                             = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO" [90m-> null[0m[0m
+      [31m-[0m[0m name                           = "cloud5-dev-db-credentials" [90m-> null[0m[0m
+      [31m-[0m[0m recovery_window_in_days        = 0 [90m-> null[0m[0m
+      [31m-[0m[0m tags                           = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.database.aws_secretsmanager_secret_version.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_secretsmanager_secret_version" "db" {
+      [31m-[0m[0m arn              = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO|terraform-20261202011037204400000001" [90m-> null[0m[0m
+      [31m-[0m[0m secret_id        = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO" [90m-> null[0m[0m
+      [31m-[0m[0m secret_string    = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m secret_string_wo = (write-only attribute) [90m-> null[0m[0m
+      [31m-[0m[0m version_id       = "terraform-20261202011037204400000001" [90m-> null[0m[0m
+      [31m-[0m[0m version_stages   = [
+          [31m-[0m[0m "AWSCURRENT",
+        ] [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.database.random_password.master[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "random_password" "master" {
+      [31m-[0m[0m bcrypt_hash      = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m id               = "none" [90m-> null[0m[0m
+      [31m-[0m[0m length           = 24 [90m-> null[0m[0m
+      [31m-[0m[0m lower            = true [90m-> null[0m[0m
+      [31m-[0m[0m min_lower        = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_numeric      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_special      = 0 [90m-> null[0m[0m
+      [31m-[0m[0m min_upper        = 0 [90m-> null[0m[0m
+      [31m-[0m[0m number           = true [90m-> null[0m[0m
+      [31m-[0m[0m numeric          = true [90m-> null[0m[0m
+      [31m-[0m[0m override_special = "!#$%^*()-_=+[]{}" [90m-> null[0m[0m
+      [31m-[0m[0m result           = (sensitive value) [90m-> null[0m[0m
+      [31m-[0m[0m special          = true [90m-> null[0m[0m
+      [31m-[0m[0m upper            = true [90m-> null[0m[0m
+    }
+
+[1m  # module.load_balancer.aws_lb.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_lb" "this" {
+      [31m-[0m[0m arn                                                          = "arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6" [90m-> null[0m[0m
+      [31m-[0m[0m arn_suffix                                                   = "app/cloud5-dev-alb/765e5044ea7f0bb6" [90m-> null[0m[0m
+      [31m-[0m[0m client_keep_alive                                            = 3600 [90m-> null[0m[0m
+      [31m-[0m[0m desync_mitigation_mode                                       = "defensive" [90m-> null[0m[0m
+      [31m-[0m[0m dns_name                                                     = "cloud5-dev-alb-327506904.us-east-1.elb.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m drop_invalid_header_fields                                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_cross_zone_load_balancing                             = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_deletion_protection                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_http2                                                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_tls_version_and_cipher_suite_headers                  = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_waf_fail_open                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_xff_client_port                                       = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_zonal_shift                                           = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                                           = "arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6" [90m-> null[0m[0m
+      [31m-[0m[0m idle_timeout                                                 = 60 [90m-> null[0m[0m
+      [31m-[0m[0m internal                                                     = false [90m-> null[0m[0m
+      [31m-[0m[0m ip_address_type                                              = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m load_balancer_type                                           = "application" [90m-> null[0m[0m
+      [31m-[0m[0m name                                                         = "cloud5-dev-alb" [90m-> null[0m[0m
+      [31m-[0m[0m preserve_host_header                                         = false [90m-> null[0m[0m
+      [31m-[0m[0m security_groups                                              = [
+          [31m-[0m[0m "sg-0904ae3d0327bd707",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m subnets                                                      = [
+          [31m-[0m[0m "subnet-08f3127b42d7fbed1",
+          [31m-[0m[0m "subnet-0e29c9a71e715a164",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags                                                         = {
+          [31m-[0m[0m "Name" = "cloud5-dev-alb"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                                     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-alb"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                                       = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+      [31m-[0m[0m xff_header_processing_mode                                   = "append" [90m-> null[0m[0m
+      [31m-[0m[0m zone_id                                                      = "Z35SXDOTRQ7X7K" [90m-> null[0m[0m
+        [90m# (3 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m access_logs {
+          [31m-[0m[0m bucket  = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+          [31m-[0m[0m enabled = true [90m-> null[0m[0m
+          [31m-[0m[0m prefix  = "alb-logs" [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m connection_logs {
+          [31m-[0m[0m enabled = false [90m-> null[0m[0m
+            [90m# (2 unchanged attributes hidden)[0m[0m
+        }
+
+      [31m-[0m[0m subnet_mapping {
+          [31m-[0m[0m subnet_id            = "subnet-08f3127b42d7fbed1" [90m-> null[0m[0m
+            [90m# (4 unchanged attributes hidden)[0m[0m
+        }
+      [31m-[0m[0m subnet_mapping {
+          [31m-[0m[0m subnet_id            = "subnet-0e29c9a71e715a164" [90m-> null[0m[0m
+            [90m# (4 unchanged attributes hidden)[0m[0m
+        }
+    }
+
+[1m  # module.load_balancer.aws_lb_listener.http[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_lb_listener" "http" {
+      [31m-[0m[0m arn                                                                 = "arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/765e5044ea7f0bb6/c72196c8a82bfe69" [90m-> null[0m[0m
+      [31m-[0m[0m id                                                                  = "arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/765e5044ea7f0bb6/c72196c8a82bfe69" [90m-> null[0m[0m
+      [31m-[0m[0m load_balancer_arn                                                   = "arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6" [90m-> null[0m[0m
+      [31m-[0m[0m port                                                                = 80 [90m-> null[0m[0m
+      [31m-[0m[0m protocol                                                            = "HTTP" [90m-> null[0m[0m
+      [31m-[0m[0m routing_http_response_server_enabled                                = true [90m-> null[0m[0m
+      [31m-[0m[0m tags                                                                = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                                            = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+        [90m# (11 unchanged attributes hidden)[0m[0m
+
+      [31m-[0m[0m default_action {
+          [31m-[0m[0m order            = 1 [90m-> null[0m[0m
+          [31m-[0m[0m target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+          [31m-[0m[0m type             = "forward" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.load_balancer.aws_lb_target_group.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_lb_target_group" "app" {
+      [31m-[0m[0m arn                                = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+      [31m-[0m[0m arn_suffix                         = "targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+      [31m-[0m[0m deregistration_delay               = "30" [90m-> null[0m[0m
+      [31m-[0m[0m id                                 = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+      [31m-[0m[0m ip_address_type                    = "ipv4" [90m-> null[0m[0m
+      [31m-[0m[0m lambda_multi_value_headers_enabled = false [90m-> null[0m[0m
+      [31m-[0m[0m load_balancer_arns                 = [
+          [31m-[0m[0m "arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6",
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m load_balancing_algorithm_type      = "round_robin" [90m-> null[0m[0m
+      [31m-[0m[0m load_balancing_anomaly_mitigation  = "off" [90m-> null[0m[0m
+      [31m-[0m[0m load_balancing_cross_zone_enabled  = "use_load_balancer_configuration" [90m-> null[0m[0m
+      [31m-[0m[0m name                               = "cloud5-dev-tg" [90m-> null[0m[0m
+      [31m-[0m[0m port                               = 80 [90m-> null[0m[0m
+      [31m-[0m[0m protocol                           = "HTTP" [90m-> null[0m[0m
+      [31m-[0m[0m protocol_version                   = "HTTP1" [90m-> null[0m[0m
+      [31m-[0m[0m proxy_protocol_v2                  = false [90m-> null[0m[0m
+      [31m-[0m[0m slow_start                         = 0 [90m-> null[0m[0m
+      [31m-[0m[0m tags                               = {
+          [31m-[0m[0m "Name" = "cloud5-dev-tg"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                           = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-tg"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m target_type                        = "instance" [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                             = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m health_check {
+          [31m-[0m[0m enabled             = true [90m-> null[0m[0m
+          [31m-[0m[0m healthy_threshold   = 2 [90m-> null[0m[0m
+          [31m-[0m[0m interval            = 15 [90m-> null[0m[0m
+          [31m-[0m[0m matcher             = "200" [90m-> null[0m[0m
+          [31m-[0m[0m path                = "/health" [90m-> null[0m[0m
+          [31m-[0m[0m port                = "traffic-port" [90m-> null[0m[0m
+          [31m-[0m[0m protocol            = "HTTP" [90m-> null[0m[0m
+          [31m-[0m[0m timeout             = 5 [90m-> null[0m[0m
+          [31m-[0m[0m unhealthy_threshold = 2 [90m-> null[0m[0m
+        }
+
+      [31m-[0m[0m stickiness {
+          [31m-[0m[0m cookie_duration = 86400 [90m-> null[0m[0m
+          [31m-[0m[0m enabled         = false [90m-> null[0m[0m
+          [31m-[0m[0m type            = "lb_cookie" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+
+      [31m-[0m[0m target_failover {}
+
+      [31m-[0m[0m target_group_health {
+          [31m-[0m[0m dns_failover {
+              [31m-[0m[0m minimum_healthy_targets_count      = "1" [90m-> null[0m[0m
+              [31m-[0m[0m minimum_healthy_targets_percentage = "off" [90m-> null[0m[0m
+            }
+          [31m-[0m[0m unhealthy_state_routing {
+              [31m-[0m[0m minimum_healthy_targets_count      = 1 [90m-> null[0m[0m
+              [31m-[0m[0m minimum_healthy_targets_percentage = "off" [90m-> null[0m[0m
+            }
+        }
+
+      [31m-[0m[0m target_health_state {}
+    }
+
+[1m  # module.network.aws_eip.nat["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_eip" "nat" {
+      [31m-[0m[0m allocation_id            = "eipalloc-0e1cdacf0b38643ae" [90m-> null[0m[0m
+      [31m-[0m[0m arn                      = "arn:aws:ec2:us-east-1:147511049041:elastic-ip/eipalloc-0e1cdacf0b38643ae" [90m-> null[0m[0m
+      [31m-[0m[0m association_id           = "eipassoc-0d36918576e748854" [90m-> null[0m[0m
+      [31m-[0m[0m domain                   = "vpc" [90m-> null[0m[0m
+      [31m-[0m[0m id                       = "eipalloc-0e1cdacf0b38643ae" [90m-> null[0m[0m
+      [31m-[0m[0m network_border_group     = "us-east-1" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface        = "eni-0202cf0202acd7e3f" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns              = "ip-10-20-1-226.ec2.internal" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip               = "10.20.1.226" [90m-> null[0m[0m
+      [31m-[0m[0m public_dns               = "ec2-3-214-232-220.compute-1.amazonaws.com" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                = "3.214.232.220" [90m-> null[0m[0m
+      [31m-[0m[0m public_ipv4_pool         = "amazon" [90m-> null[0m[0m
+      [31m-[0m[0m tags                     = {
+          [31m-[0m[0m "Name" = "cloud5-dev-nat-eip-0"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                 = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-nat-eip-0"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc                      = true [90m-> null[0m[0m
+        [90m# (5 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_internet_gateway.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_internet_gateway" "this" {
+      [31m-[0m[0m arn      = "arn:aws:ec2:us-east-1:147511049041:internet-gateway/igw-00ae240d27dca465a" [90m-> null[0m[0m
+      [31m-[0m[0m id       = "igw-00ae240d27dca465a" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m tags     = {
+          [31m-[0m[0m "Name" = "cloud5-dev-igw"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-igw"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id   = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_nat_gateway.this["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_nat_gateway" "this" {
+      [31m-[0m[0m allocation_id                      = "eipalloc-0e1cdacf0b38643ae" [90m-> null[0m[0m
+      [31m-[0m[0m association_id                     = "eipassoc-0d36918576e748854" [90m-> null[0m[0m
+      [31m-[0m[0m connectivity_type                  = "public" [90m-> null[0m[0m
+      [31m-[0m[0m id                                 = "nat-0b5dcd29190f5524e" [90m-> null[0m[0m
+      [31m-[0m[0m network_interface_id               = "eni-0202cf0202acd7e3f" [90m-> null[0m[0m
+      [31m-[0m[0m private_ip                         = "10.20.1.226" [90m-> null[0m[0m
+      [31m-[0m[0m public_ip                          = "3.214.232.220" [90m-> null[0m[0m
+      [31m-[0m[0m secondary_allocation_ids           = [] [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ip_address_count = 0 [90m-> null[0m[0m
+      [31m-[0m[0m secondary_private_ip_addresses     = [] [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id                          = "subnet-0e29c9a71e715a164" [90m-> null[0m[0m
+      [31m-[0m[0m tags                               = {
+          [31m-[0m[0m "Name" = "cloud5-dev-nat-0"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                           = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-nat-0"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_route_table.app["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "app" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:us-east-1:147511049041:route-table/rtb-0fb2d2c6101d8ae5e" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-0fb2d2c6101d8ae5e" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m nat_gateway_id             = "nat-0b5dcd29190f5524e"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name" = "cloud5-dev-rt-app-a"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-rt-app-a"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_route_table.app["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "app" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:us-east-1:147511049041:route-table/rtb-0214181977cf256fc" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-0214181977cf256fc" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m nat_gateway_id             = "nat-0b5dcd29190f5524e"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name" = "cloud5-dev-rt-app-b"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-rt-app-b"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_route_table.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "db" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:us-east-1:147511049041:route-table/rtb-04987114e27172a8a" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-04987114e27172a8a" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name" = "cloud5-dev-rt-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-rt-db"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_route_table.public[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table" "public" {
+      [31m-[0m[0m arn              = "arn:aws:ec2:us-east-1:147511049041:route-table/rtb-04228c7cc4b010c55" [90m-> null[0m[0m
+      [31m-[0m[0m id               = "rtb-04228c7cc4b010c55" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id         = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m propagating_vgws = [] [90m-> null[0m[0m
+      [31m-[0m[0m route            = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_block                 = "0.0.0.0/0"
+              [31m-[0m[0m gateway_id                 = "igw-00ae240d27dca465a"
+                [90m# (11 unchanged attributes hidden)[0m[0m
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m tags             = {
+          [31m-[0m[0m "Name" = "cloud5-dev-rt-public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all         = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-rt-public"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id           = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.app["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "app" {
+      [31m-[0m[0m id             = "rtbassoc-0e74b1022e29311a7" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0fb2d2c6101d8ae5e" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-04b3d0600d149a0c8" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.app["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "app" {
+      [31m-[0m[0m id             = "rtbassoc-0bb4fb98ce759353a" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-0214181977cf256fc" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-0ca2451c0cf252eee" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.db["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "db" {
+      [31m-[0m[0m id             = "rtbassoc-0fa3a02d1f62d6618" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-04987114e27172a8a" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-01cdce40646498696" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.db["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "db" {
+      [31m-[0m[0m id             = "rtbassoc-04da421f21da1d2a9" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-04987114e27172a8a" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-02040875e9cedd32c" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.public["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-0d6165c3a3e8a69b5" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-04228c7cc4b010c55" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-0e29c9a71e715a164" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_route_table_association.public["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_route_table_association" "public" {
+      [31m-[0m[0m id             = "rtbassoc-0429647afac9a9bd3" [90m-> null[0m[0m
+      [31m-[0m[0m route_table_id = "rtb-04228c7cc4b010c55" [90m-> null[0m[0m
+      [31m-[0m[0m subnet_id      = "subnet-08f3127b42d7fbed1" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.app["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "app" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-04b3d0600d149a0c8" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.11.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-04b3d0600d149a0c8" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-app-a"
+          [31m-[0m[0m "Tier" = "private-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-app-a"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "private-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.app["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "app" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-0ca2451c0cf252eee" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az4" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.12.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0ca2451c0cf252eee" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-app-b"
+          [31m-[0m[0m "Tier" = "private-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-app-b"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "private-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.db["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "db" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-01cdce40646498696" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.21.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-01cdce40646498696" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-db-a"
+          [31m-[0m[0m "Tier" = "private-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-db-a"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "private-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.db["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "db" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-02040875e9cedd32c" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az4" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.22.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-02040875e9cedd32c" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-db-b"
+          [31m-[0m[0m "Tier" = "private-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-db-b"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "private-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.public["0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-0e29c9a71e715a164" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1a" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az2" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.1.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-0e29c9a71e715a164" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-public-a"
+          [31m-[0m[0m "Tier" = "public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-public-a"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_subnet.public["1"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_subnet" "public" {
+      [31m-[0m[0m arn                                            = "arn:aws:ec2:us-east-1:147511049041:subnet/subnet-08f3127b42d7fbed1" [90m-> null[0m[0m
+      [31m-[0m[0m assign_ipv6_address_on_creation                = false [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone                              = "us-east-1b" [90m-> null[0m[0m
+      [31m-[0m[0m availability_zone_id                           = "use1-az4" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                                     = "10.20.2.0/24" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns64                                   = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_lni_at_device_index                     = 0 [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_a_record_on_launch    = false [90m-> null[0m[0m
+      [31m-[0m[0m enable_resource_name_dns_aaaa_record_on_launch = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                             = "subnet-08f3127b42d7fbed1" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_native                                    = false [90m-> null[0m[0m
+      [31m-[0m[0m map_customer_owned_ip_on_launch                = false [90m-> null[0m[0m
+      [31m-[0m[0m map_public_ip_on_launch                        = false [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                                       = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m private_dns_hostname_type_on_launch            = "ip-name" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                           = {
+          [31m-[0m[0m "Name" = "cloud5-dev-public-b"
+          [31m-[0m[0m "Tier" = "public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                                       = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-public-b"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+          [31m-[0m[0m "Tier"        = "public"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                                         = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.network.aws_vpc.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc" "this" {
+      [31m-[0m[0m arn                                  = "arn:aws:ec2:us-east-1:147511049041:vpc/vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+      [31m-[0m[0m assign_generated_ipv6_cidr_block     = false [90m-> null[0m[0m
+      [31m-[0m[0m cidr_block                           = "10.20.0.0/16" [90m-> null[0m[0m
+      [31m-[0m[0m default_network_acl_id               = "acl-040df4c5649c95fe9" [90m-> null[0m[0m
+      [31m-[0m[0m default_route_table_id               = "rtb-062c230fcf98263c0" [90m-> null[0m[0m
+      [31m-[0m[0m default_security_group_id            = "sg-07591e4122a3e8bd6" [90m-> null[0m[0m
+      [31m-[0m[0m dhcp_options_id                      = "dopt-036a37ddf3c328593" [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_hostnames                 = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_dns_support                   = true [90m-> null[0m[0m
+      [31m-[0m[0m enable_network_address_usage_metrics = false [90m-> null[0m[0m
+      [31m-[0m[0m id                                   = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+      [31m-[0m[0m instance_tenancy                     = "default" [90m-> null[0m[0m
+      [31m-[0m[0m ipv6_netmask_length                  = 0 [90m-> null[0m[0m
+      [31m-[0m[0m main_route_table_id                  = "rtb-062c230fcf98263c0" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id                             = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m tags                                 = {
+          [31m-[0m[0m "Name" = "cloud5-dev-vpc"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                             = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-vpc"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+        [90m# (4 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.security.aws_security_group.alb[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "alb" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group/sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "ALB - HTTP/HTTPS depuis Internet" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "Vers les instances applicatives"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-0ed32a7d77a466dff",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTP depuis 0.0.0.0/0"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTPS depuis 0.0.0.0/0"
+              [31m-[0m[0m from_port        = 443
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 443
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "cloud5-dev-sg-alb" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "cloud5-dev-sg-alb"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-sg-alb"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.security.aws_security_group.app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "app" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group/sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "Instances applicatives - trafic Web depuis ALB uniquement" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTP sortant (depots de paquets)"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = [
+                  [31m-[0m[0m "0.0.0.0/0",
+                ]
+              [31m-[0m[0m description      = "HTTPS sortant (paquets, SSM)"
+              [31m-[0m[0m from_port        = 443
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = []
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 443
+            },
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "Vers la base de donnees"
+              [31m-[0m[0m from_port        = 3306
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-078f5fb818290a59a",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 3306
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "HTTP depuis le SG ALB"
+              [31m-[0m[0m from_port        = 80
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-0904ae3d0327bd707",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 80
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "cloud5-dev-sg-app" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "cloud5-dev-sg-app"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-sg-app"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.security.aws_security_group.db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_security_group" "db" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group/sg-078f5fb818290a59a" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "RDS - connexions depuis le SG applicatif uniquement" [90m-> null[0m[0m
+      [31m-[0m[0m egress                 = [] [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sg-078f5fb818290a59a" [90m-> null[0m[0m
+      [31m-[0m[0m ingress                = [
+          [31m-[0m[0m {
+              [31m-[0m[0m cidr_blocks      = []
+              [31m-[0m[0m description      = "MySQL depuis le SG applicatif"
+              [31m-[0m[0m from_port        = 3306
+              [31m-[0m[0m ipv6_cidr_blocks = []
+              [31m-[0m[0m prefix_list_ids  = []
+              [31m-[0m[0m protocol         = "tcp"
+              [31m-[0m[0m security_groups  = [
+                  [31m-[0m[0m "sg-0ed32a7d77a466dff",
+                ]
+              [31m-[0m[0m self             = false
+              [31m-[0m[0m to_port          = 3306
+            },
+        ] [90m-> null[0m[0m
+      [31m-[0m[0m name                   = "cloud5-dev-sg-db" [90m-> null[0m[0m
+      [31m-[0m[0m owner_id               = "147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m revoke_rules_on_delete = false [90m-> null[0m[0m
+      [31m-[0m[0m tags                   = {
+          [31m-[0m[0m "Name" = "cloud5-dev-sg-db"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Name"        = "cloud5-dev-sg-db"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m vpc_id                 = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_egress_rule.alb_to_app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_egress_rule" "alb_to_app" {
+      [31m-[0m[0m arn                          = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-07bad9b15fc119725" [90m-> null[0m[0m
+      [31m-[0m[0m description                  = "Vers les instances applicatives" [90m-> null[0m[0m
+      [31m-[0m[0m from_port                    = 80 [90m-> null[0m[0m
+      [31m-[0m[0m id                           = "sgr-07bad9b15fc119725" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol                  = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m referenced_security_group_id = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id            = "sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id       = "sgr-07bad9b15fc119725" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                      = 80 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_egress_rule.app_http[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_egress_rule" "app_http" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-0ed61b793eb9a596c" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_ipv4              = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "HTTP sortant (depots de paquets)" [90m-> null[0m[0m
+      [31m-[0m[0m from_port              = 80 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sgr-0ed61b793eb9a596c" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol            = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id      = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id = "sgr-0ed61b793eb9a596c" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                = 80 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_egress_rule.app_https[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_egress_rule" "app_https" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-02d0448da03b15c43" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_ipv4              = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "HTTPS sortant (paquets, SSM)" [90m-> null[0m[0m
+      [31m-[0m[0m from_port              = 443 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sgr-02d0448da03b15c43" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol            = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id      = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id = "sgr-02d0448da03b15c43" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                = 443 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_egress_rule.app_to_db[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_egress_rule" "app_to_db" {
+      [31m-[0m[0m arn                          = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-0d5a2240cf78ee127" [90m-> null[0m[0m
+      [31m-[0m[0m description                  = "Vers la base de donnees" [90m-> null[0m[0m
+      [31m-[0m[0m from_port                    = 3306 [90m-> null[0m[0m
+      [31m-[0m[0m id                           = "sgr-0d5a2240cf78ee127" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol                  = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m referenced_security_group_id = "sg-078f5fb818290a59a" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id            = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id       = "sgr-0d5a2240cf78ee127" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                      = 3306 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_ingress_rule" "alb_http" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-0fcef95c385873ada" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_ipv4              = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "HTTP depuis 0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m from_port              = 80 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sgr-0fcef95c385873ada" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol            = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id      = "sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id = "sgr-0fcef95c385873ada" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                = 80 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_ingress_rule" "alb_https" {
+      [31m-[0m[0m arn                    = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-072b6c9fc1b8fe621" [90m-> null[0m[0m
+      [31m-[0m[0m cidr_ipv4              = "0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m description            = "HTTPS depuis 0.0.0.0/0" [90m-> null[0m[0m
+      [31m-[0m[0m from_port              = 443 [90m-> null[0m[0m
+      [31m-[0m[0m id                     = "sgr-072b6c9fc1b8fe621" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol            = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id      = "sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id = "sgr-072b6c9fc1b8fe621" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all               = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                = 443 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_ingress_rule.app_from_alb[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_ingress_rule" "app_from_alb" {
+      [31m-[0m[0m arn                          = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-0c0358aa0fa684a81" [90m-> null[0m[0m
+      [31m-[0m[0m description                  = "HTTP depuis le SG ALB" [90m-> null[0m[0m
+      [31m-[0m[0m from_port                    = 80 [90m-> null[0m[0m
+      [31m-[0m[0m id                           = "sgr-0c0358aa0fa684a81" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol                  = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m referenced_security_group_id = "sg-0904ae3d0327bd707" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id            = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id       = "sgr-0c0358aa0fa684a81" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                      = 80 [90m-> null[0m[0m
+    }
+
+[1m  # module.security.aws_vpc_security_group_ingress_rule.db_from_app[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_vpc_security_group_ingress_rule" "db_from_app" {
+      [31m-[0m[0m arn                          = "arn:aws:ec2:us-east-1:147511049041:security-group-rule/sgr-06cc7e9ea42ca415d" [90m-> null[0m[0m
+      [31m-[0m[0m description                  = "MySQL depuis le SG applicatif" [90m-> null[0m[0m
+      [31m-[0m[0m from_port                    = 3306 [90m-> null[0m[0m
+      [31m-[0m[0m id                           = "sgr-06cc7e9ea42ca415d" [90m-> null[0m[0m
+      [31m-[0m[0m ip_protocol                  = "tcp" [90m-> null[0m[0m
+      [31m-[0m[0m referenced_security_group_id = "sg-0ed32a7d77a466dff" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_id            = "sg-078f5fb818290a59a" [90m-> null[0m[0m
+      [31m-[0m[0m security_group_rule_id       = "sgr-06cc7e9ea42ca415d" [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                     = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m to_port                      = 3306 [90m-> null[0m[0m
+    }
+
+[1m  # module.storage.aws_s3_bucket_lifecycle_configuration.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      [31m-[0m[0m bucket                                 = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id                                     = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m transition_default_minimum_object_size = "all_storage_classes_128K" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m rule {
+          [31m-[0m[0m id     = "alb-logs-expiration" [90m-> null[0m[0m
+          [31m-[0m[0m status = "Enabled" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [31m-[0m[0m expiration {
+              [31m-[0m[0m days                         = 60 [90m-> null[0m[0m
+              [31m-[0m[0m expired_object_delete_marker = false [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m filter {
+              [31m-[0m[0m prefix = "alb-logs/" [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m transition {
+              [31m-[0m[0m days          = 30 [90m-> null[0m[0m
+              [31m-[0m[0m storage_class = "STANDARD_IA" [90m-> null[0m[0m
+            }
+        }
+      [31m-[0m[0m rule {
+          [31m-[0m[0m id     = "backups-archive" [90m-> null[0m[0m
+          [31m-[0m[0m status = "Enabled" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [31m-[0m[0m filter {
+              [31m-[0m[0m prefix = "backups/" [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m transition {
+              [31m-[0m[0m days          = 30 [90m-> null[0m[0m
+              [31m-[0m[0m storage_class = "GLACIER" [90m-> null[0m[0m
+            }
+        }
+      [31m-[0m[0m rule {
+          [31m-[0m[0m id     = "noncurrent-versions-cleanup" [90m-> null[0m[0m
+          [31m-[0m[0m status = "Enabled" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [31m-[0m[0m abort_incomplete_multipart_upload {
+              [31m-[0m[0m days_after_initiation = 7 [90m-> null[0m[0m
+            }
+
+          [31m-[0m[0m filter {
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+
+          [31m-[0m[0m noncurrent_version_expiration {
+              [31m-[0m[0m noncurrent_days = 30 [90m-> null[0m[0m
+            }
+        }
+    }
+
+[1m  # module.storage.aws_s3_bucket_ownership_controls.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_ownership_controls" "this" {
+      [31m-[0m[0m bucket = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id     = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+
+      [31m-[0m[0m rule {
+          [31m-[0m[0m object_ownership = "BucketOwnerEnforced" [90m-> null[0m[0m
+        }
+    }
+
+[1m  # module.storage.aws_s3_bucket_policy.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_policy" "this" {
+      [31m-[0m[0m bucket = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id     = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m policy = jsonencode(
+            {
+              [31m-[0m[0m Statement = [
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "s3:*"
+                      [31m-[0m[0m Condition = {
+                          [31m-[0m[0m Bool = {
+                              [31m-[0m[0m "aws:SecureTransport" = "false"
+                            }
+                        }
+                      [31m-[0m[0m Effect    = "Deny"
+                      [31m-[0m[0m Principal = "*"
+                      [31m-[0m[0m Resource  = [
+                          [31m-[0m[0m "arn:aws:s3:::cloud5-dev-assets-147511049041/*",
+                          [31m-[0m[0m "arn:aws:s3:::cloud5-dev-assets-147511049041",
+                        ]
+                      [31m-[0m[0m Sid       = "DenyInsecureTransport"
+                    },
+                  [31m-[0m[0m {
+                      [31m-[0m[0m Action    = "s3:PutObject"
+                      [31m-[0m[0m Effect    = "Allow"
+                      [31m-[0m[0m Principal = {
+                          [31m-[0m[0m AWS = "arn:aws:iam::127311923021:root"
+                        }
+                      [31m-[0m[0m Resource  = "arn:aws:s3:::cloud5-dev-assets-147511049041/alb-logs/AWSLogs/147511049041/*"
+                      [31m-[0m[0m Sid       = "AllowALBAccessLogs"
+                    },
+                ]
+              [31m-[0m[0m Version   = "2012-10-17"
+            }
+        ) [90m-> null[0m[0m
+    }
+
+[1m  # module.storage.aws_s3_bucket_public_access_block.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_public_access_block" "this" {
+      [31m-[0m[0m block_public_acls       = true [90m-> null[0m[0m
+      [31m-[0m[0m block_public_policy     = true [90m-> null[0m[0m
+      [31m-[0m[0m bucket                  = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id                      = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m ignore_public_acls      = true [90m-> null[0m[0m
+      [31m-[0m[0m restrict_public_buckets = true [90m-> null[0m[0m
+    }
+
+[1m  # module.storage.aws_s3_bucket_server_side_encryption_configuration.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      [31m-[0m[0m bucket                = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m rule {
+          [31m-[0m[0m bucket_key_enabled = false [90m-> null[0m[0m
+
+          [31m-[0m[0m apply_server_side_encryption_by_default {
+              [31m-[0m[0m sse_algorithm     = "AES256" [90m-> null[0m[0m
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # module.storage.aws_s3_bucket_versioning.this[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_bucket_versioning" "this" {
+      [31m-[0m[0m bucket                = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m id                    = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+        [90m# (1 unchanged attribute hidden)[0m[0m
+
+      [31m-[0m[0m versioning_configuration {
+          [31m-[0m[0m status     = "Enabled" [90m-> null[0m[0m
+            [90m# (1 unchanged attribute hidden)[0m[0m
+        }
+    }
+
+[1m  # module.storage.aws_s3_object.readme[0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "aws_s3_object" "readme" {
+      [31m-[0m[0m arn                           = "arn:aws:s3:::cloud5-dev-assets-147511049041/app/README.txt" [90m-> null[0m[0m
+      [31m-[0m[0m bucket                        = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m bucket_key_enabled            = false [90m-> null[0m[0m
+      [31m-[0m[0m content                       = "Ressources applicatives du projet cloud5 (dev) - region us-east-1" [90m-> null[0m[0m
+      [31m-[0m[0m content_type                  = "text/plain" [90m-> null[0m[0m
+      [31m-[0m[0m etag                          = "eb0c0affe2be97d3ad5ac3ed22f8fd03" [90m-> null[0m[0m
+      [31m-[0m[0m force_destroy                 = false [90m-> null[0m[0m
+      [31m-[0m[0m id                            = "app/README.txt" [90m-> null[0m[0m
+      [31m-[0m[0m key                           = "app/README.txt" [90m-> null[0m[0m
+      [31m-[0m[0m metadata                      = {} [90m-> null[0m[0m
+      [31m-[0m[0m server_side_encryption        = "AES256" [90m-> null[0m[0m
+      [31m-[0m[0m storage_class                 = "STANDARD" [90m-> null[0m[0m
+      [31m-[0m[0m tags                          = {} [90m-> null[0m[0m
+      [31m-[0m[0m tags_all                      = {
+          [31m-[0m[0m "Environment" = "dev"
+          [31m-[0m[0m "ManagedBy"   = "Terraform"
+          [31m-[0m[0m "Owner"       = "equipe-cloud5"
+          [31m-[0m[0m "Project"     = "cloud5"
+        } [90m-> null[0m[0m
+      [31m-[0m[0m version_id                    = "null" [90m-> null[0m[0m
+        [90m# (13 unchanged attributes hidden)[0m[0m
+    }
+
+[1m  # module.storage.terraform_data.bucket[0][0m will be [1m[31mdestroyed[0m
+[0m  [31m-[0m[0m resource "terraform_data" "bucket" {
+      [31m-[0m[0m id     = "c0778434-a07d-5a89-9380-d103a93d059b" [90m-> null[0m[0m
+      [31m-[0m[0m input  = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+      [31m-[0m[0m output = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+    }
+
+[1mPlan:[0m [0m0 to add, 0 to change, 51 to destroy.
+
+Changes to Outputs:
+  [31m-[0m[0m alb_url            = "http://cloud5-dev-alb-327506904.us-east-1.elb.amazonaws.com" [90m-> null[0m[0m
+  [31m-[0m[0m asg_name           = "cloud5-dev-asg" [90m-> null[0m[0m
+  [31m-[0m[0m availability_zones = [
+      [31m-[0m[0m "us-east-1a",
+      [31m-[0m[0m "us-east-1b",
+    ] [90m-> null[0m[0m
+  [31m-[0m[0m db_endpoint        = "cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com:3306" [90m-> null[0m[0m
+  [31m-[0m[0m db_secret_arn      = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO" [90m-> null[0m[0m
+  [31m-[0m[0m s3_bucket          = "cloud5-dev-assets-147511049041" [90m-> null[0m[0m
+  [31m-[0m[0m target_group_arn   = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7" [90m-> null[0m[0m
+  [31m-[0m[0m vpc_id             = "vpc-06c054ae7b1bc69b3" [90m-> null[0m[0m
+[0m[1m
+Do you really want to destroy all resources?[0m
+  Terraform will destroy all your managed infrastructure, as shown above.
+  There is no undo. Only 'yes' will be accepted to confirm.
+
+  [1mEnter a value:[0m [0m
+[0m[1mmodule.network.aws_route_table_association.public["1"]: Destroying... [id=rtbassoc-0429647afac9a9bd3][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_ownership_controls.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.network.aws_route_table_association.app["1"]: Destroying... [id=rtbassoc-0bb4fb98ce759353a][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_https: Destroying... [id=sgr-02d0448da03b15c43][0m[0m
+[0m[1mmodule.network.aws_route_table_association.db["0"]: Destroying... [id=rtbassoc-0fa3a02d1f62d6618][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.db_from_app: Destroying... [id=sgr-06cc7e9ea42ca415d][0m[0m
+[0m[1mmodule.storage.aws_s3_object.readme: Destroying... [id=app/README.txt][0m[0m
+[0m[1mmodule.network.aws_route_table_association.db["1"]: Destroying... [id=rtbassoc-04da421f21da1d2a9][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_policy.cpu: Destroying... [id=cloud5-dev-cpu-target][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_lifecycle_configuration.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_lifecycle_configuration.this: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table_association.app["0"]: Destroying... [id=rtbassoc-0e74b1022e29311a7][0m[0m
+[0m[1mmodule.storage.aws_s3_object.readme: Destruction complete after 1s[0m
+[0m[1mmodule.storage.aws_s3_bucket_policy.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_https: Destruction complete after 1s[0m
+[0m[1mmodule.storage.aws_s3_bucket_server_side_encryption_configuration.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.network.aws_route_table_association.app["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.load_balancer.aws_lb_listener.http: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/765e5044ea7f0bb6/c72196c8a82bfe69][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.db_from_app: Destruction complete after 1s[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_to_db: Destroying... [id=sgr-0d5a2240cf78ee127][0m[0m
+[0m[1mmodule.network.aws_route_table_association.db["0"]: Destruction complete after 1s[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Destroying... [id=sgr-0fcef95c385873ada][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_policy.cpu: Destruction complete after 1s[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destroying... [id=sgr-0c0358aa0fa684a81][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_ownership_controls.this: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table_association.public["0"]: Destroying... [id=rtbassoc-0d6165c3a3e8a69b5][0m[0m
+[0m[1mmodule.network.aws_route_table_association.db["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.alb_to_app: Destroying... [id=sgr-07bad9b15fc119725][0m[0m
+[0m[1mmodule.network.aws_route_table_association.public["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.database.aws_secretsmanager_secret_version.db: Destroying... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO|terraform-20261202011037204400000001][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_policy.this: Destruction complete after 0s[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Destroying... [id=sgr-072b6c9fc1b8fe621][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_server_side_encryption_configuration.this: Destruction complete after 0s[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_http: Destroying... [id=sgr-0ed61b793eb9a596c][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Destruction complete after 1s[0m
+[0m[1mmodule.storage.aws_s3_bucket_versioning.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.app_from_alb: Destruction complete after 1s[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_to_db: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.db: Destroying... [id=rtb-04987114e27172a8a][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Destroying... [id=cloud5-dev-asg][0m[0m
+[0m[1mmodule.network.aws_route_table_association.app["0"]: Destruction complete after 1s[0m
+[0m[1mmodule.storage.aws_s3_bucket_public_access_block.this: Destroying... [id=cloud5-dev-assets-147511049041][0m[0m
+[0m[1mmodule.load_balancer.aws_lb_listener.http: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.app["1"]: Destroying... [id=rtb-0214181977cf256fc][0m[0m
+[0m[1mmodule.database.aws_secretsmanager_secret_version.db: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.app["0"]: Destroying... [id=rtb-0fb2d2c6101d8ae5e][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.alb_to_app: Destruction complete after 1s[0m
+[0m[1mmodule.load_balancer.aws_lb.this: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/765e5044ea7f0bb6][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Destruction complete after 1s[0m
+[0m[1mmodule.database.aws_db_instance.this: Destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY][0m[0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_http: Destruction complete after 1s[0m
+[0m[1mmodule.database.aws_secretsmanager_secret.db: Destroying... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO][0m[0m
+[0m[1mmodule.network.aws_route_table_association.public["0"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.public: Destroying... [id=rtb-04228c7cc4b010c55][0m[0m
+[0m[1mmodule.storage.aws_s3_bucket_versioning.this: Destruction complete after 0s[0m
+[0m[1mmodule.database.aws_secretsmanager_secret.db: Destruction complete after 0s[0m
+[0m[1mmodule.storage.aws_s3_bucket_public_access_block.this: Destruction complete after 0s[0m
+[0m[1mmodule.network.aws_route_table.db: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.app["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.public: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_route_table.app["0"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Destroying... [id=nat-0b5dcd29190f5524e][0m[0m
+[0m[1mmodule.load_balancer.aws_lb.this: Destruction complete after 9s[0m
+[0m[1mmodule.storage.terraform_data.bucket[0]: Destroying... [id=c0778434-a07d-5a89-9380-d103a93d059b][0m[0m
+[0m[1mmodule.storage.terraform_data.bucket[0]: Provisioning with 'local-exec'...[0m[0m
+[0m[1mmodule.security.aws_security_group.alb: Destroying... [id=sg-0904ae3d0327bd707][0m[0m
+[0m[1mmodule.storage.terraform_data.bucket[0] (local-exec):[0m [0mExecuting: ["bash" "-c" "for q in Versions DeleteMarkers; do\r\n  o=$(aws s3api list-object-versions --bucket cloud5-dev-assets-147511049041 --output json --query \"{Objects: $q[].{Key:Key,VersionId:VersionId}}\")\r\n  if echo \"$o\" | grep -q VersionId; then aws s3api delete-objects --bucket cloud5-dev-assets-147511049041 --delete \"$o\" > /dev/null; fi\r\ndone\r\naws s3 rb s3://cloud5-dev-assets-147511049041 --force\r\n"]
+[0m[1mmodule.storage.terraform_data.bucket[0] (local-exec):[0m [0mbash: line 2: aws: command not found
+[0m[1mmodule.storage.terraform_data.bucket[0] (local-exec):[0m [0mbash: line 2: aws: command not found
+[0m[1mmodule.storage.terraform_data.bucket[0] (local-exec):[0m [0mbash: line 5: aws: command not found
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 00m10s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 00m10s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 00m10s elapsed][0m[0m
+[0m[1mmodule.security.aws_security_group.alb: Still destroying... [id=sg-0904ae3d0327bd707, 00m10s elapsed][0m[0m
+[0m[1mmodule.security.aws_security_group.alb: Destruction complete after 10s[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 00m20s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 00m20s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 00m20s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 00m30s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 00m30s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 00m30s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 00m40s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 00m40s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 00m40s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 00m50s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 00m50s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 00m50s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 01m00s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m00s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Still destroying... [id=nat-0b5dcd29190f5524e, 01m00s elapsed][0m[0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Destruction complete after 1m2s[0m
+[0m[1mmodule.network.aws_subnet.public["1"]: Destroying... [id=subnet-08f3127b42d7fbed1][0m[0m
+[0m[1mmodule.network.aws_eip.nat["0"]: Destroying... [id=eipalloc-0e1cdacf0b38643ae][0m[0m
+[0m[1mmodule.network.aws_subnet.public["0"]: Destroying... [id=subnet-0e29c9a71e715a164][0m[0m
+[0m[1mmodule.network.aws_subnet.public["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_subnet.public["0"]: Destruction complete after 2s[0m
+[0m[1mmodule.network.aws_eip.nat["0"]: Destruction complete after 2s[0m
+[0m[1mmodule.network.aws_internet_gateway.this: Destroying... [id=igw-00ae240d27dca465a][0m[0m
+[0m[1mmodule.network.aws_internet_gateway.this: Destruction complete after 1s[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 01m10s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m10s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 01m20s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m20s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Still destroying... [id=cloud5-dev-asg, 01m30s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m30s elapsed][0m[0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Destruction complete after 1m31s[0m
+[0m[1mmodule.network.aws_subnet.app["1"]: Destroying... [id=subnet-0ca2451c0cf252eee][0m[0m
+[0m[1mmodule.network.aws_subnet.app["0"]: Destroying... [id=subnet-04b3d0600d149a0c8][0m[0m
+[0m[1mmodule.load_balancer.aws_lb_target_group.app: Destroying... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7][0m[0m
+[0m[1mmodule.compute.aws_launch_template.app: Destroying... [id=lt-01676b923d3f4af08][0m[0m
+[0m[1mmodule.compute.aws_launch_template.app: Destruction complete after 0s[0m
+[0m[1mmodule.security.aws_security_group.app: Destroying... [id=sg-0ed32a7d77a466dff][0m[0m
+[0m[1mmodule.load_balancer.aws_lb_target_group.app: Destruction complete after 0s[0m
+[0m[1mmodule.network.aws_subnet.app["1"]: Destruction complete after 0s[0m
+[0m[1mmodule.network.aws_subnet.app["0"]: Destruction complete after 0s[0m
+[0m[1mmodule.security.aws_security_group.app: Destruction complete after 1s[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m40s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Still destroying... [id=db-6NOM3MYIIBVHKK4YJNTHKCAABY, 01m50s elapsed][0m[0m
+[0m[1mmodule.database.aws_db_instance.this: Destruction complete after 1m52s[0m
+[0m[1mmodule.database.aws_db_subnet_group.this: Destroying... [id=cloud5-dev-db-subnets][0m[0m
+[0m[1mmodule.security.aws_security_group.db: Destroying... [id=sg-078f5fb818290a59a][0m[0m
+[0m[1mmodule.database.aws_db_parameter_group.this: Destroying... [id=cloud5-dev-mysql8][0m[0m
+[0m[1mmodule.database.random_password.master: Destroying... [id=none][0m[0m
+[0m[1mmodule.database.random_password.master: Destruction complete after 0s[0m
+[0m[1mmodule.database.aws_db_parameter_group.this: Destruction complete after 0s[0m
+[0m[1mmodule.database.aws_db_subnet_group.this: Destruction complete after 0s[0m
+[0m[1mmodule.network.aws_subnet.db["0"]: Destroying... [id=subnet-01cdce40646498696][0m[0m
+[0m[1mmodule.network.aws_subnet.db["1"]: Destroying... [id=subnet-02040875e9cedd32c][0m[0m
+[0m[1mmodule.security.aws_security_group.db: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_subnet.db["0"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_subnet.db["1"]: Destruction complete after 1s[0m
+[0m[1mmodule.network.aws_vpc.this: Destroying... [id=vpc-06c054ae7b1bc69b3][0m[0m
+[0m[1mmodule.network.aws_vpc.this: Destruction complete after 1s[0m
+[31m╷[0m[0m
+[31m│[0m [0m[1m[31mError: [0m[0m[1mlocal-exec provisioner error[0m
+[31m│[0m [0m
+[31m│[0m [0m[0m  with module.storage.terraform_data.bucket[0],
+[31m│[0m [0m  on ..\..\modules\storage\main.tf line 40, in resource "terraform_data" "bucket":
+[31m│[0m [0m  40:   provisioner "local-exec" [4m{[0m[0m
+[31m│[0m [0m
+[31m│[0m [0mError running command 'for q in Versions DeleteMarkers; do
+[31m│[0m [0m  o=$(aws s3api list-object-versions --bucket cloud5-dev-assets-147511049041 --output json --query "{Objects: $q[].{Key:Key,VersionId:VersionId}}")
+[31m│[0m [0m  if echo "$o" | grep -q VersionId; then aws s3api delete-objects --bucket cloud5-dev-assets-147511049041 --delete "$o" > /dev/null; fi
+[31m│[0m [0mdone
+[31m│[0m [0maws s3 rb s3://cloud5-dev-assets-147511049041 --force
+[31m│[0m [0m': exit status 127. Output: bash: line 2: aws: command not found
+[31m│[0m [0mbash: line 2: aws: command not found
+[31m│[0m [0mbash: line 5: aws: command not found
+[31m│[0m [0m
+[31m╵[0m[0m
