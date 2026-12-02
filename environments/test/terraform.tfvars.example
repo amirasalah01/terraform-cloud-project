@@ -26,3 +26,6 @@ existing_instance_profile_name = "LabInstanceProfile"
 
 # Learner Lab : SCP bloquant s3:GetBucketObjectLockConfiguration -> création via CLI.
 s3_create_bucket_with_cli = true
+
+# Learner Lab : StartInstanceRefresh interdit par SCP
+enable_instance_refresh = false

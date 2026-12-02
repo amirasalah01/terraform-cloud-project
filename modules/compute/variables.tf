@@ -99,3 +99,9 @@ variable "tags" {
   type        = map(string)
   default     = {}
 }
+
+variable "enable_instance_refresh" {
+  description = "Remplacer progressivement les instances quand le Launch Template change (false en Learner Lab : action interdite par SCP)."
+  type        = bool
+  default     = true
+}

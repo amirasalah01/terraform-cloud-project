@@ -95,10 +95,14 @@ resource "aws_autoscaling_group" "app" {
   }
 
   # Remplacement progressif des instances à chaque nouvelle version du template.
-  instance_refresh {
-    strategy = "Rolling"
-    preferences {
-      min_healthy_percentage = 50
+  # Désactivable : le Learner Lab interdit StartInstanceRefresh (SCP).
+  dynamic "instance_refresh" {
+    for_each = var.enable_instance_refresh ? [1] : []
+    content {
+      strategy = "Rolling"
+      preferences {
+        min_healthy_percentage = 50
+      }
     }
   }
 
