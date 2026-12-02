@@ -1,21 +1,42 @@
-Arrêt de l'instance i-0d46b8d6c3d4a1861 ...
-23:14:50 HTTP 502 servi par 
-23:14:53 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:07 HTTP 504 servi par 
-23:15:12 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:25 HTTP 504 servi par 
-23:15:29 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:33 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:37 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:41 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:45 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:48 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:52 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:15:56 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:00 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:03 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:07 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:11 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:15 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:19 HTTP 200 servi par i-0eeb051d5e3ac17e4
-23:16:23 HTTP 200 servi par i-0eeb051d5e3ac17e4
+Arrêt de i-0179d1b0a6f6104ab
+{
+    "StoppingInstances": [
+        {
+            "InstanceId": "i-0179d1b0a6f6104ab",
+            "CurrentState": {
+                "Code": 64,
+                "Name": "stopping"
+            },
+            "PreviousState": {
+                "Code": 16,
+                "Name": "running"
+            }
+        }
+    ]
+}
+02:34:22  HTTP 200  
+02:34:28  HTTP 200  
+02:34:44  HTTP 200  
+02:35:00  HTTP 200  ip-10-20-11-217
+02:35:06  HTTP 200  ip-10-20-11-217
+02:35:12  HTTP 200  ip-10-20-11-217
+02:35:18  HTTP 200  ip-10-20-11-217
+02:35:24  HTTP 200  ip-10-20-11-217
+02:35:31  HTTP 200  ip-10-20-11-217
+02:35:37  HTTP 200  ip-10-20-11-217
+02:35:43  HTTP 200  ip-10-20-11-217
+02:35:49  HTTP 200  ip-10-20-11-217
+02:35:55  HTTP 200  ip-10-20-11-217
+02:36:01  HTTP 200  ip-10-20-11-217
+02:36:08  HTTP 200  ip-10-20-11-217
+02:36:14  HTTP 200  ip-10-20-11-217
+02:36:20  HTTP 200  ip-10-20-11-217
+02:36:26  HTTP 200  ip-10-20-11-217
+02:36:32  HTTP 200  ip-10-20-11-217
+02:36:38  HTTP 200  ip-10-20-11-217
+---------------------------------------------------------------
+|                  DescribeAutoScalingGroups                  |
++----------------------+-------------+----------+-------------+
+|  i-099ecc1711410793f |  us-east-1a |  Healthy |  InService  |
+|  i-0a1300dabca2b925a |  us-east-1b |  Healthy |  InService  |
++----------------------+-------------+----------+-------------+

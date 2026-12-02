@@ -1,98 +1,431 @@
-module.database.random_password.master: Refreshing state... [id=none]
-module.storage.data.aws_elb_service_account.this: Reading...
-data.aws_availability_zones.available: Reading...
-module.compute.data.aws_ami.al2023: Reading...
-module.storage.data.aws_caller_identity.current: Reading...
-module.storage.data.aws_region.current: Reading...
-module.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-SKg9Gl]
-module.network.aws_vpc.this: Refreshing state... [id=vpc-0871c6b9b9ac27131]
-module.database.aws_db_parameter_group.this: Refreshing state... [id=cloud5-dev-mysql8]
-module.storage.data.aws_elb_service_account.this: Read complete after 0s [id=127311923021]
-module.storage.data.aws_region.current: Read complete after 0s [id=us-east-1]
-module.storage.data.aws_caller_identity.current: Read complete after 0s [id=147511049041]
-module.storage.terraform_data.bucket[0]: Refreshing state... [id=0cc2f66a-9aae-fe2c-90d9-f63c714dfc3d]
-module.storage.aws_s3_bucket_public_access_block.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-module.storage.aws_s3_bucket_ownership_controls.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-module.storage.aws_s3_bucket_server_side_encryption_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-module.storage.aws_s3_object.readme: Refreshing state... [id=app/README.txt]
-module.storage.data.aws_iam_policy_document.bucket: Reading...
-module.storage.data.aws_iam_policy_document.bucket: Read complete after 0s [id=3467236406]
-module.storage.aws_s3_bucket_versioning.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-data.aws_availability_zones.available: Read complete after 0s [id=us-east-1]
-module.storage.aws_s3_bucket_policy.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-module.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-000d209a4fc9822c4]
-module.network.aws_internet_gateway.this: Refreshing state... [id=igw-0d4a942248fe19c3a]
-module.network.aws_subnet.public["0"]: Refreshing state... [id=subnet-088be7b2c592cbad3]
-module.network.aws_subnet.db["1"]: Refreshing state... [id=subnet-08b6e5a1f767c62e3]
-module.network.aws_subnet.db["0"]: Refreshing state... [id=subnet-0b8df4261261b6e1c]
-module.network.aws_route_table.db: Refreshing state... [id=rtb-0a33c2efb7a01699d]
-module.network.aws_subnet.public["1"]: Refreshing state... [id=subnet-019ca5444d829e349]
-module.network.aws_subnet.app["1"]: Refreshing state... [id=subnet-01c50d3cefc513893]
-module.network.aws_subnet.app["0"]: Refreshing state... [id=subnet-03da139f774cfb6cc]
-module.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/085d15011670b569]
-module.security.aws_security_group.alb: Refreshing state... [id=sg-0c26da47a5d1c8676]
-module.security.aws_security_group.app: Refreshing state... [id=sg-06e18d9dc0dada438]
-module.security.aws_security_group.db: Refreshing state... [id=sg-0a7086401f6a13e28]
-module.storage.aws_s3_bucket_lifecycle_configuration.this: Refreshing state... [id=cloud5-dev-assets-147511049041]
-module.network.aws_route_table.public: Refreshing state... [id=rtb-0e865d1a570e6c691]
-module.network.aws_eip.nat["0"]: Refreshing state... [id=eipalloc-03ba0f4f675a0e70a]
-module.network.aws_route_table_association.db["0"]: Refreshing state... [id=rtbassoc-0694c8b45e0a2c353]
-module.network.aws_route_table_association.db["1"]: Refreshing state... [id=rtbassoc-02d7b8a728a16dbff]
-module.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-099d3f509b54acea9]
-module.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Refreshing state... [id=sgr-0218a2f91390ff5bf]
-module.database.aws_db_subnet_group.this: Refreshing state... [id=cloud5-dev-db-subnets]
-module.load_balancer.aws_lb.this: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:loadbalancer/app/cloud5-dev-alb/ccaee7e596752dfc]
-module.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-05187bb9551bc9245]
-module.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-0216081d7f039690f]
-module.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-05863df9a89a16e4a]
-module.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-03784831892222e68]
-module.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0400847511a5e2067]
-module.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-00ee8f6172e2093c8]
-module.network.aws_route_table_association.public["0"]: Refreshing state... [id=rtbassoc-077e04bbc09ed91bf]
-module.network.aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-0957bf56d85124a5e]
-module.network.aws_nat_gateway.this["0"]: Refreshing state... [id=nat-09f252656296b6dc9]
-module.database.aws_db_instance.this: Refreshing state... [id=db-OGSMQT3IINSCSHRZ525UO7DSRU]
-module.compute.aws_launch_template.app: Refreshing state... [id=lt-00cb2df1dd3c6199a]
-module.network.aws_route_table.app["0"]: Refreshing state... [id=rtb-0d58bc40393c6076f]
-module.network.aws_route_table.app["1"]: Refreshing state... [id=rtb-0a7fbfab26c032b93]
-module.database.aws_secretsmanager_secret_version.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-SKg9Gl|terraform-20261128221002801600000009]
-module.load_balancer.aws_lb_listener.http: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:listener/app/cloud5-dev-alb/ccaee7e596752dfc/4ba6568c16c97e79]
-module.network.aws_route_table_association.app["1"]: Refreshing state... [id=rtbassoc-083012a4a70e9aab9]
-module.network.aws_route_table_association.app["0"]: Refreshing state... [id=rtbassoc-0bb0f07488b892d44]
-module.compute.aws_autoscaling_group.app: Refreshing state... [id=cloud5-dev-asg]
+[0m[1mmodule.database.random_password.master: Refreshing state... [id=none][0m
+[0m[1mmodule.storage.data.aws_elb_service_account.this: Reading...[0m[0m
+[0m[1mdata.aws_availability_zones.available: Reading...[0m[0m
+[0m[1mmodule.compute.data.aws_ami.al2023: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_caller_identity.current: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_region.current: Reading...[0m[0m
+[0m[1mmodule.database.aws_secretsmanager_secret.db: Refreshing state... [id=arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO][0m
+[0m[1mmodule.network.aws_vpc.this: Refreshing state... [id=vpc-06c054ae7b1bc69b3][0m
+[0m[1mmodule.database.aws_db_parameter_group.this: Refreshing state... [id=cloud5-dev-mysql8][0m
+[0m[1mmodule.storage.data.aws_elb_service_account.this: Read complete after 0s [id=127311923021][0m
+[0m[1mmodule.storage.data.aws_region.current: Read complete after 0s [id=us-east-1][0m
+[0m[1mmodule.storage.data.aws_caller_identity.current: Read complete after 1s [id=147511049041][0m
+[0m[1mmodule.storage.terraform_data.bucket[0]: Refreshing state... [id=c0778434-a07d-5a89-9380-d103a93d059b][0m
+[0m[1mmodule.storage.data.aws_iam_policy_document.bucket: Reading...[0m[0m
+[0m[1mmodule.storage.data.aws_iam_policy_document.bucket: Read complete after 0s [id=3467236406][0m
+[0m[1mdata.aws_availability_zones.available: Read complete after 1s [id=us-east-1][0m
+[0m[1mmodule.compute.data.aws_ami.al2023: Read complete after 1s [id=ami-000d209a4fc9822c4][0m
+[0m[1mmodule.network.aws_internet_gateway.this: Refreshing state... [id=igw-00ae240d27dca465a][0m
+[0m[1mmodule.network.aws_route_table.db: Refreshing state... [id=rtb-04987114e27172a8a][0m
+[0m[1mmodule.network.aws_subnet.public["0"]: Refreshing state... [id=subnet-0e29c9a71e715a164][0m
+[0m[1mmodule.security.aws_security_group.alb: Refreshing state... [id=sg-0904ae3d0327bd707][0m
+[0m[1mmodule.security.aws_security_group.db: Refreshing state... [id=sg-078f5fb818290a59a][0m
+[0m[1mmodule.network.aws_subnet.public["1"]: Refreshing state... [id=subnet-08f3127b42d7fbed1][0m
+[0m[1mmodule.network.aws_subnet.app["0"]: Refreshing state... [id=subnet-04b3d0600d149a0c8][0m
+[0m[1mmodule.network.aws_subnet.db["1"]: Refreshing state... [id=subnet-02040875e9cedd32c][0m
+[0m[1mmodule.network.aws_subnet.db["0"]: Refreshing state... [id=subnet-01cdce40646498696][0m
+[0m[1mmodule.network.aws_subnet.app["1"]: Refreshing state... [id=subnet-0ca2451c0cf252eee][0m
+[0m[1mmodule.security.aws_security_group.app: Refreshing state... [id=sg-0ed32a7d77a466dff][0m
+[0m[1mmodule.load_balancer.aws_lb_target_group.app: Refreshing state... [id=arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7][0m
+[0m[1mmodule.network.aws_route_table.public: Refreshing state... [id=rtb-04228c7cc4b010c55][0m
+[0m[1mmodule.network.aws_eip.nat["0"]: Refreshing state... [id=eipalloc-0e1cdacf0b38643ae][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_http["0.0.0.0/0"]: Refreshing state... [id=sgr-0fcef95c385873ada][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.alb_https["0.0.0.0/0"]: Refreshing state... [id=sgr-072b6c9fc1b8fe621][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_http: Refreshing state... [id=sgr-0ed61b793eb9a596c][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.alb_to_app: Refreshing state... [id=sgr-07bad9b15fc119725][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_to_db: Refreshing state... [id=sgr-0d5a2240cf78ee127][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.app_from_alb: Refreshing state... [id=sgr-0c0358aa0fa684a81][0m
+[0m[1mmodule.security.aws_vpc_security_group_egress_rule.app_https: Refreshing state... [id=sgr-02d0448da03b15c43][0m
+[0m[1mmodule.security.aws_vpc_security_group_ingress_rule.db_from_app: Refreshing state... [id=sgr-06cc7e9ea42ca415d][0m
+[0m[1mmodule.network.aws_route_table_association.public["0"]: Refreshing state... [id=rtbassoc-0d6165c3a3e8a69b5][0m
+[0m[1mmodule.network.aws_route_table_association.public["1"]: Refreshing state... [id=rtbassoc-0429647afac9a9bd3][0m
+[0m[1mmodule.network.aws_route_table_association.db["0"]: Refreshing state... [id=rtbassoc-0fa3a02d1f62d6618][0m
+[0m[1mmodule.network.aws_route_table_association.db["1"]: Refreshing state... [id=rtbassoc-04da421f21da1d2a9][0m
+[0m[1mmodule.database.aws_db_subnet_group.this: Refreshing state... [id=cloud5-dev-db-subnets][0m
+[0m[1mmodule.compute.aws_launch_template.app: Refreshing state... [id=lt-01676b923d3f4af08][0m
+[0m[1mmodule.network.aws_nat_gateway.this["0"]: Refreshing state... [id=nat-0b5dcd29190f5524e][0m
+[0m[1mmodule.network.aws_route_table.app["0"]: Refreshing state... [id=rtb-0fb2d2c6101d8ae5e][0m
+[0m[1mmodule.network.aws_route_table.app["1"]: Refreshing state... [id=rtb-0214181977cf256fc][0m
+[0m[1mmodule.compute.aws_autoscaling_group.app: Refreshing state... [id=cloud5-dev-asg][0m
+[0m[1mmodule.network.aws_route_table_association.app["0"]: Refreshing state... [id=rtbassoc-0e74b1022e29311a7][0m
+[0m[1mmodule.network.aws_route_table_association.app["1"]: Refreshing state... [id=rtbassoc-0bb4fb98ce759353a][0m
+[0m[1mmodule.compute.aws_autoscaling_policy.cpu: Refreshing state... [id=cloud5-dev-cpu-target][0m
 
 Terraform used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
-  + create
+  [32m+[0m create[0m
 
 Terraform will perform the following actions:
 
-  # module.compute.aws_autoscaling_policy.cpu will be created
-  + resource "aws_autoscaling_policy" "cpu" {
-      + arn                     = (known after apply)
-      + autoscaling_group_name  = "cloud5-dev-asg"
-      + enabled                 = true
-      + id                      = (known after apply)
-      + metric_aggregation_type = (known after apply)
-      + name                    = "cloud5-dev-cpu-target"
-      + policy_type             = "TargetTrackingScaling"
+[1m  # module.database.aws_db_instance.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_db_instance" "this" {
+      [32m+[0m[0m address                               = (known after apply)
+      [32m+[0m[0m allocated_storage                     = 20
+      [32m+[0m[0m apply_immediately                     = false
+      [32m+[0m[0m arn                                   = (known after apply)
+      [32m+[0m[0m auto_minor_version_upgrade            = true
+      [32m+[0m[0m availability_zone                     = (known after apply)
+      [32m+[0m[0m backup_retention_period               = 1
+      [32m+[0m[0m backup_target                         = (known after apply)
+      [32m+[0m[0m backup_window                         = (known after apply)
+      [32m+[0m[0m ca_cert_identifier                    = (known after apply)
+      [32m+[0m[0m character_set_name                    = (known after apply)
+      [32m+[0m[0m copy_tags_to_snapshot                 = true
+      [32m+[0m[0m database_insights_mode                = (known after apply)
+      [32m+[0m[0m db_name                               = "appdb"
+      [32m+[0m[0m db_subnet_group_name                  = "cloud5-dev-db-subnets"
+      [32m+[0m[0m dedicated_log_volume                  = false
+      [32m+[0m[0m delete_automated_backups              = true
+      [32m+[0m[0m deletion_protection                   = false
+      [32m+[0m[0m domain_fqdn                           = (known after apply)
+      [32m+[0m[0m endpoint                              = (known after apply)
+      [32m+[0m[0m engine                                = "mysql"
+      [32m+[0m[0m engine_lifecycle_support              = (known after apply)
+      [32m+[0m[0m engine_version                        = "8.0"
+      [32m+[0m[0m engine_version_actual                 = (known after apply)
+      [32m+[0m[0m hosted_zone_id                        = (known after apply)
+      [32m+[0m[0m id                                    = (known after apply)
+      [32m+[0m[0m identifier                            = "cloud5-dev-db"
+      [32m+[0m[0m identifier_prefix                     = (known after apply)
+      [32m+[0m[0m instance_class                        = "db.t3.micro"
+      [32m+[0m[0m iops                                  = (known after apply)
+      [32m+[0m[0m kms_key_id                            = (known after apply)
+      [32m+[0m[0m latest_restorable_time                = (known after apply)
+      [32m+[0m[0m license_model                         = (known after apply)
+      [32m+[0m[0m listener_endpoint                     = (known after apply)
+      [32m+[0m[0m maintenance_window                    = (known after apply)
+      [32m+[0m[0m master_user_secret                    = (known after apply)
+      [32m+[0m[0m master_user_secret_kms_key_id         = (known after apply)
+      [32m+[0m[0m max_allocated_storage                 = 40
+      [32m+[0m[0m monitoring_interval                   = 0
+      [32m+[0m[0m monitoring_role_arn                   = (known after apply)
+      [32m+[0m[0m multi_az                              = false
+      [32m+[0m[0m nchar_character_set_name              = (known after apply)
+      [32m+[0m[0m network_type                          = (known after apply)
+      [32m+[0m[0m option_group_name                     = (known after apply)
+      [32m+[0m[0m parameter_group_name                  = "cloud5-dev-mysql8"
+      [32m+[0m[0m password                              = (sensitive value)
+      [32m+[0m[0m password_wo                           = (write-only attribute)
+      [32m+[0m[0m performance_insights_enabled          = false
+      [32m+[0m[0m performance_insights_kms_key_id       = (known after apply)
+      [32m+[0m[0m performance_insights_retention_period = (known after apply)
+      [32m+[0m[0m port                                  = 3306
+      [32m+[0m[0m publicly_accessible                   = false
+      [32m+[0m[0m replica_mode                          = (known after apply)
+      [32m+[0m[0m replicas                              = (known after apply)
+      [32m+[0m[0m resource_id                           = (known after apply)
+      [32m+[0m[0m skip_final_snapshot                   = true
+      [32m+[0m[0m snapshot_identifier                   = (known after apply)
+      [32m+[0m[0m status                                = (known after apply)
+      [32m+[0m[0m storage_encrypted                     = true
+      [32m+[0m[0m storage_throughput                    = (known after apply)
+      [32m+[0m[0m storage_type                          = "gp3"
+      [32m+[0m[0m tags                                  = {
+          [32m+[0m[0m "Name" = "cloud5-dev-db"
+        }
+      [32m+[0m[0m tags_all                              = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Name"        = "cloud5-dev-db"
+          [32m+[0m[0m "Owner"       = "equipe-cloud5"
+          [32m+[0m[0m "Project"     = "cloud5"
+        }
+      [32m+[0m[0m timezone                              = (known after apply)
+      [32m+[0m[0m username                              = "dbadmin"
+      [32m+[0m[0m vpc_security_group_ids                = [
+          [32m+[0m[0m "sg-078f5fb818290a59a",
+        ]
+    }
 
-      + target_tracking_configuration {
-          + disable_scale_in = false
-          + target_value     = 50
+[1m  # module.database.aws_secretsmanager_secret_version.db[0m will be created
+[0m  [32m+[0m[0m resource "aws_secretsmanager_secret_version" "db" {
+      [32m+[0m[0m arn                  = (known after apply)
+      [32m+[0m[0m has_secret_string_wo = (known after apply)
+      [32m+[0m[0m id                   = (known after apply)
+      [32m+[0m[0m secret_id            = "arn:aws:secretsmanager:us-east-1:147511049041:secret:cloud5-dev-db-credentials-sL7jxO"
+      [32m+[0m[0m secret_string        = (sensitive value)
+      [32m+[0m[0m secret_string_wo     = (write-only attribute)
+      [32m+[0m[0m version_id           = (known after apply)
+      [32m+[0m[0m version_stages       = (known after apply)
+    }
 
-          + predefined_metric_specification {
-              + predefined_metric_type = "ASGAverageCPUUtilization"
+[1m  # module.load_balancer.aws_lb.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb" "this" {
+      [32m+[0m[0m arn                                                          = (known after apply)
+      [32m+[0m[0m arn_suffix                                                   = (known after apply)
+      [32m+[0m[0m client_keep_alive                                            = 3600
+      [32m+[0m[0m desync_mitigation_mode                                       = "defensive"
+      [32m+[0m[0m dns_name                                                     = (known after apply)
+      [32m+[0m[0m drop_invalid_header_fields                                   = true
+      [32m+[0m[0m enable_deletion_protection                                   = false
+      [32m+[0m[0m enable_http2                                                 = true
+      [32m+[0m[0m enable_tls_version_and_cipher_suite_headers                  = false
+      [32m+[0m[0m enable_waf_fail_open                                         = false
+      [32m+[0m[0m enable_xff_client_port                                       = false
+      [32m+[0m[0m enable_zonal_shift                                           = false
+      [32m+[0m[0m enforce_security_group_inbound_rules_on_private_link_traffic = (known after apply)
+      [32m+[0m[0m id                                                           = (known after apply)
+      [32m+[0m[0m idle_timeout                                                 = 60
+      [32m+[0m[0m internal                                                     = false
+      [32m+[0m[0m ip_address_type                                              = (known after apply)
+      [32m+[0m[0m load_balancer_type                                           = "application"
+      [32m+[0m[0m name                                                         = "cloud5-dev-alb"
+      [32m+[0m[0m name_prefix                                                  = (known after apply)
+      [32m+[0m[0m preserve_host_header                                         = false
+      [32m+[0m[0m security_groups                                              = [
+          [32m+[0m[0m "sg-0904ae3d0327bd707",
+        ]
+      [32m+[0m[0m subnets                                                      = [
+          [32m+[0m[0m "subnet-08f3127b42d7fbed1",
+          [32m+[0m[0m "subnet-0e29c9a71e715a164",
+        ]
+      [32m+[0m[0m tags                                                         = {
+          [32m+[0m[0m "Name" = "cloud5-dev-alb"
+        }
+      [32m+[0m[0m tags_all                                                     = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Name"        = "cloud5-dev-alb"
+          [32m+[0m[0m "Owner"       = "equipe-cloud5"
+          [32m+[0m[0m "Project"     = "cloud5"
+        }
+      [32m+[0m[0m vpc_id                                                       = (known after apply)
+      [32m+[0m[0m xff_header_processing_mode                                   = "append"
+      [32m+[0m[0m zone_id                                                      = (known after apply)
+
+      [32m+[0m[0m access_logs {
+          [32m+[0m[0m bucket  = "cloud5-dev-assets-147511049041"
+          [32m+[0m[0m enabled = true
+          [32m+[0m[0m prefix  = "alb-logs"
+        }
+
+      [32m+[0m[0m subnet_mapping (known after apply)
+    }
+
+[1m  # module.load_balancer.aws_lb_listener.http[0m will be created
+[0m  [32m+[0m[0m resource "aws_lb_listener" "http" {
+      [32m+[0m[0m arn                                                                   = (known after apply)
+      [32m+[0m[0m id                                                                    = (known after apply)
+      [32m+[0m[0m load_balancer_arn                                                     = (known after apply)
+      [32m+[0m[0m port                                                                  = 80
+      [32m+[0m[0m protocol                                                              = "HTTP"
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_header_name               = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_issuer_header_name        = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_leaf_header_name          = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_serial_number_header_name = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_subject_header_name       = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_mtls_clientcert_validity_header_name      = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_tls_cipher_suite_header_name              = (known after apply)
+      [32m+[0m[0m routing_http_request_x_amzn_tls_version_header_name                   = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_credentials_header_value   = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_headers_header_value       = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_methods_header_value       = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_allow_origin_header_value        = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_expose_headers_header_value      = (known after apply)
+      [32m+[0m[0m routing_http_response_access_control_max_age_header_value             = (known after apply)
+      [32m+[0m[0m routing_http_response_content_security_policy_header_value            = (known after apply)
+      [32m+[0m[0m routing_http_response_server_enabled                                  = (known after apply)
+      [32m+[0m[0m routing_http_response_strict_transport_security_header_value          = (known after apply)
+      [32m+[0m[0m routing_http_response_x_content_type_options_header_value             = (known after apply)
+      [32m+[0m[0m routing_http_response_x_frame_options_header_value                    = (known after apply)
+      [32m+[0m[0m ssl_policy                                                            = (known after apply)
+      [32m+[0m[0m tags_all                                                              = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Owner"       = "equipe-cloud5"
+          [32m+[0m[0m "Project"     = "cloud5"
+        }
+      [32m+[0m[0m tcp_idle_timeout_seconds                                              = (known after apply)
+
+      [32m+[0m[0m default_action {
+          [32m+[0m[0m order            = (known after apply)
+          [32m+[0m[0m target_group_arn = "arn:aws:elasticloadbalancing:us-east-1:147511049041:targetgroup/cloud5-dev-tg/d11437ceb59597c7"
+          [32m+[0m[0m type             = "forward"
+        }
+
+      [32m+[0m[0m mutual_authentication (known after apply)
+    }
+
+[1m  # module.storage.aws_s3_bucket_lifecycle_configuration.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_lifecycle_configuration" "this" {
+      [32m+[0m[0m bucket                                 = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m expected_bucket_owner                  = (known after apply)
+      [32m+[0m[0m id                                     = (known after apply)
+      [32m+[0m[0m transition_default_minimum_object_size = "all_storage_classes_128K"
+
+      [32m+[0m[0m rule {
+          [32m+[0m[0m id     = "alb-logs-expiration"
+          [32m+[0m[0m status = "Enabled"
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [32m+[0m[0m expiration {
+              [32m+[0m[0m days                         = 60
+              [32m+[0m[0m expired_object_delete_marker = false
+            }
+
+          [32m+[0m[0m filter {
+              [32m+[0m[0m prefix = "alb-logs/"
+            }
+
+          [32m+[0m[0m transition {
+              [32m+[0m[0m days          = 30
+              [32m+[0m[0m storage_class = "STANDARD_IA"
+            }
+        }
+      [32m+[0m[0m rule {
+          [32m+[0m[0m id     = "backups-archive"
+          [32m+[0m[0m status = "Enabled"
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [32m+[0m[0m filter {
+              [32m+[0m[0m prefix = "backups/"
+            }
+
+          [32m+[0m[0m transition {
+              [32m+[0m[0m days          = 30
+              [32m+[0m[0m storage_class = "GLACIER"
+            }
+        }
+      [32m+[0m[0m rule {
+          [32m+[0m[0m id     = "noncurrent-versions-cleanup"
+          [32m+[0m[0m status = "Enabled"
+            [90m# (1 unchanged attribute hidden)[0m[0m
+
+          [32m+[0m[0m abort_incomplete_multipart_upload {
+              [32m+[0m[0m days_after_initiation = 7
+            }
+
+          [32m+[0m[0m filter {
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+
+          [32m+[0m[0m noncurrent_version_expiration {
+              [32m+[0m[0m noncurrent_days = 30
             }
         }
     }
 
-Plan: 1 to add, 0 to change, 0 to destroy.
+[1m  # module.storage.aws_s3_bucket_ownership_controls.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_ownership_controls" "this" {
+      [32m+[0m[0m bucket = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m id     = (known after apply)
 
-─────────────────────────────────────────────────────────────────────────────
+      [32m+[0m[0m rule {
+          [32m+[0m[0m object_ownership = "BucketOwnerEnforced"
+        }
+    }
+
+[1m  # module.storage.aws_s3_bucket_policy.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_policy" "this" {
+      [32m+[0m[0m bucket = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m id     = (known after apply)
+      [32m+[0m[0m policy = jsonencode(
+            {
+              [32m+[0m[0m Statement = [
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "s3:*"
+                      [32m+[0m[0m Condition = {
+                          [32m+[0m[0m Bool = {
+                              [32m+[0m[0m "aws:SecureTransport" = "false"
+                            }
+                        }
+                      [32m+[0m[0m Effect    = "Deny"
+                      [32m+[0m[0m Principal = "*"
+                      [32m+[0m[0m Resource  = [
+                          [32m+[0m[0m "arn:aws:s3:::cloud5-dev-assets-147511049041/*",
+                          [32m+[0m[0m "arn:aws:s3:::cloud5-dev-assets-147511049041",
+                        ]
+                      [32m+[0m[0m Sid       = "DenyInsecureTransport"
+                    },
+                  [32m+[0m[0m {
+                      [32m+[0m[0m Action    = "s3:PutObject"
+                      [32m+[0m[0m Effect    = "Allow"
+                      [32m+[0m[0m Principal = {
+                          [32m+[0m[0m AWS = "arn:aws:iam::127311923021:root"
+                        }
+                      [32m+[0m[0m Resource  = "arn:aws:s3:::cloud5-dev-assets-147511049041/alb-logs/AWSLogs/147511049041/*"
+                      [32m+[0m[0m Sid       = "AllowALBAccessLogs"
+                    },
+                ]
+              [32m+[0m[0m Version   = "2012-10-17"
+            }
+        )
+    }
+
+[1m  # module.storage.aws_s3_bucket_public_access_block.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_public_access_block" "this" {
+      [32m+[0m[0m block_public_acls       = true
+      [32m+[0m[0m block_public_policy     = true
+      [32m+[0m[0m bucket                  = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m id                      = (known after apply)
+      [32m+[0m[0m ignore_public_acls      = true
+      [32m+[0m[0m restrict_public_buckets = true
+    }
+
+[1m  # module.storage.aws_s3_bucket_server_side_encryption_configuration.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_server_side_encryption_configuration" "this" {
+      [32m+[0m[0m bucket = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m rule {
+          [32m+[0m[0m apply_server_side_encryption_by_default {
+              [32m+[0m[0m sse_algorithm     = "AES256"
+                [90m# (1 unchanged attribute hidden)[0m[0m
+            }
+        }
+    }
+
+[1m  # module.storage.aws_s3_bucket_versioning.this[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_bucket_versioning" "this" {
+      [32m+[0m[0m bucket = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m id     = (known after apply)
+
+      [32m+[0m[0m versioning_configuration {
+          [32m+[0m[0m mfa_delete = (known after apply)
+          [32m+[0m[0m status     = "Enabled"
+        }
+    }
+
+[1m  # module.storage.aws_s3_object.readme[0m will be created
+[0m  [32m+[0m[0m resource "aws_s3_object" "readme" {
+      [32m+[0m[0m acl                    = (known after apply)
+      [32m+[0m[0m arn                    = (known after apply)
+      [32m+[0m[0m bucket                 = "cloud5-dev-assets-147511049041"
+      [32m+[0m[0m bucket_key_enabled     = (known after apply)
+      [32m+[0m[0m checksum_crc32         = (known after apply)
+      [32m+[0m[0m checksum_crc32c        = (known after apply)
+      [32m+[0m[0m checksum_crc64nvme     = (known after apply)
+      [32m+[0m[0m checksum_sha1          = (known after apply)
+      [32m+[0m[0m checksum_sha256        = (known after apply)
+      [32m+[0m[0m content                = "Ressources applicatives du projet cloud5 (dev) - region us-east-1"
+      [32m+[0m[0m content_type           = "text/plain"
+      [32m+[0m[0m etag                   = (known after apply)
+      [32m+[0m[0m force_destroy          = false
+      [32m+[0m[0m id                     = (known after apply)
+      [32m+[0m[0m key                    = "app/README.txt"
+      [32m+[0m[0m kms_key_id             = (known after apply)
+      [32m+[0m[0m server_side_encryption = (known after apply)
+      [32m+[0m[0m storage_class          = (known after apply)
+      [32m+[0m[0m tags_all               = {
+          [32m+[0m[0m "Environment" = "dev"
+          [32m+[0m[0m "ManagedBy"   = "Terraform"
+          [32m+[0m[0m "Owner"       = "equipe-cloud5"
+          [32m+[0m[0m "Project"     = "cloud5"
+        }
+      [32m+[0m[0m version_id             = (known after apply)
+    }
+
+[1mPlan:[0m [0m11 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  [32m+[0m[0m alb_url            = (known after apply)
+  [32m+[0m[0m db_endpoint        = (known after apply)
+[90m
+─────────────────────────────────────────────────────────────────────────────[0m
 
 Saved the plan to: tfplan
 
 To perform exactly these actions, run the following command to apply:
     terraform apply "tfplan"
 Releasing state lock. This may take a few moments...
+Plan lisible : /c/Users/ASUS/terraform-cloud-project/environments/dev/plan.txt

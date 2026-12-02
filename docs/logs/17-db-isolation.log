@@ -1,8 +1,10 @@
-﻿$ Resolve-DnsName cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com
-  -> 10.20.22.223  (adresse privée du subnet DB 10.20.21.0/24 / 10.20.22.0/24)
+== RDS PubliclyAccessible ==
+False	cloud5-dev-db-subnets
+== Résolution DNS (IP privée attendue 10.20.2x.x) ==
+R�ponse ne faisant pas autorit� :
+Nom :    cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com
+Address:  10.20.22.73
 
-$ Test-NetConnection cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com -Port 3306   (depuis Internet)
-  TcpTestSucceeded : False
-
-$ timeout 8 bash -c '</dev/tcp/cloud5-dev-db.cikpbtdvmo6j.us-east-1.rds.amazonaws.com/3306'
-Connexion impossible (timeout) -> base NON accessible depuis Internet : OK
+== Connexion TCP 3306 depuis Internet ==
+== Connexion TCP 3306 depuis Internet ==
+Acces refuse / timeout : OK
