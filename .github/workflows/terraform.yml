@@ -136,7 +136,7 @@ jobs:
   #    L'environnement GitHub "test" / "prod" impose une approbation humaine.
   # ------------------------------------------------------------------------ #
   apply:
-    name: ${{ inputs.action }} (${{ inputs.environment }})
+    name: ${{ inputs.action || 'apply' }} (${{ inputs.environment || 'dev' }})
     needs: plan
     if: >-
       github.ref == 'refs/heads/main' &&
