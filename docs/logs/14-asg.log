@@ -1,10 +1,13 @@
-{
-    "ASG": "cloud5-dev-asg",
-    "Min": 2,
-    "Max": 4,
-    "Desire": 2,
-    "Instances": [
-        "i-0d46b8d6c3d4a1861| us-east-1b| InService| Healthy",
-        "i-0eeb051d5e3ac17e4| us-east-1a| InService| Healthy"
-    ]
-}
+---------------------------------------------------------------
+|                  DescribeAutoScalingGroups                  |
++----------------------+-------------+----------+-------------+
+|  i-0179d1b0a6f6104ab |  us-east-1b |  Healthy |  InService  |
+|  i-099ecc1711410793f |  us-east-1a |  Healthy |  InService  |
++----------------------+-------------+----------+-------------+
+----------------------------------------------------
+|             DescribeAutoScalingGroups            |
++---------------------+--------------+-------------+
+|  i-0953a94bdaaadfb8d|  us-east-1a  |  InService  |
+|  i-099ecc1711410793f|  us-east-1a  |  InService  |
+|  i-0a1300dabca2b925a|  us-east-1b  |  InService  |
++---------------------+--------------+-------------+
