@@ -1,22 +1,60 @@
 #!/bin/bash
-# user_data : installe nginx et publie une page identifiant l'instance.
-set -euxo pipefail
+# user_data : installe nginx, publie une page identifiant l'instance
+# et affiche l'état de la connexion à la base RDS (option B).
+# La page reste disponible même si la base n'est pas encore prête.
+set -uxo pipefail
 
 dnf -y update
-dnf -y install nginx
+dnf -y install nginx jq mariadb105
 systemctl enable --now nginx
+
+# Endpoint léger pour le health check de l'ALB (indépendant de la base)
+echo "OK" > /usr/share/nginx/html/health
 
 # Métadonnées via IMDSv2 (jeton obligatoire)
 TOKEN=$(curl -sX PUT "http://169.254.169.254/latest/api/token" -H "X-aws-ec2-metadata-token-ttl-seconds: 300")
 md() { curl -s -H "X-aws-ec2-metadata-token: $TOKEN" "http://169.254.169.254/latest/meta-data/$1"; }
+
+cat > /etc/app-info <<EOF
 INSTANCE_ID=$(md instance-id)
 AZ=$(md placement/availability-zone)
 PRIVATE_IP=$(md local-ipv4)
+REGION=$(md placement/region)
+HOST=$(hostname)
+SECRET_ID=${project_name}-${environment}-db-credentials
+EOF
 
-cat > /usr/share/nginx/html/index.html <<EOF
+# Script qui (re)génère la page : il lit le secret dans Secrets Manager,
+# teste la connexion TLS à RDS puis écrit index.html.
+cat > /usr/local/bin/render-page.sh <<'SCRIPT'
+#!/bin/bash
+source /etc/app-info
+
+DB_STATUS="Non connectée"
+DB_COLOR="#f87171"
+DB_DETAIL="Base en cours de création ou injoignable"
+
+SECRET=$(aws secretsmanager get-secret-value --region "$REGION" \
+  --secret-id "$SECRET_ID" --query SecretString --output text 2>/dev/null)
+
+if [ -n "$SECRET" ]; then
+  DB_HOST=$(echo "$SECRET" | jq -r .host)
+  DB_USER=$(echo "$SECRET" | jq -r .username)
+  DB_NAME=$(echo "$SECRET" | jq -r .dbname)
+  VERSION=$(MYSQL_PWD=$(echo "$SECRET" | jq -r .password) mysql --ssl \
+    --connect-timeout=5 -h "$DB_HOST" -u "$DB_USER" -N -s \
+    -e "SELECT VERSION();" "$DB_NAME" 2>/dev/null)
+  if [ -n "$VERSION" ]; then
+    DB_STATUS="Connectée ✅"
+    DB_COLOR="#4ade80"
+    DB_DETAIL="MySQL $VERSION · base $DB_NAME · TLS"
+  fi
+fi
+
+cat > /usr/share/nginx/html/index.html.tmp <<EOF
 <!DOCTYPE html>
 <html lang="fr">
-<head><meta charset="utf-8"><title>${project_name} - ${environment}</title>
+<head><meta charset="utf-8"><title>Terraform Cloud Project</title>
 <style>
  body{font-family:Arial,Helvetica,sans-serif;background:#0f2a44;color:#fff;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
  .card{background:#163b5f;padding:40px 60px;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
@@ -25,14 +63,42 @@ cat > /usr/share/nginx/html/index.html <<EOF
 <body><div class="card">
 <h1>Terraform Cloud Project</h1>
 <table>
-<tr><td>Environnement</td><td><b>${environment}</b></td></tr>
-<tr><td>Host</td><td><b>$(hostname)</b></td></tr>
+<tr><td>Environnement</td><td><b>ENV_NAME</b></td></tr>
+<tr><td>Host</td><td><b>$HOST</b></td></tr>
 <tr><td>Instance ID</td><td><b>$INSTANCE_ID</b></td></tr>
 <tr><td>Zone (AZ)</td><td><b>$AZ</b></td></tr>
 <tr><td>IP privée</td><td><b>$PRIVATE_IP</b></td></tr>
+<tr><td>Base de données</td><td><b style="color:$DB_COLOR">$DB_STATUS</b></td></tr>
+<tr><td></td><td><small>$DB_DETAIL</small></td></tr>
 </table>
+<p><small>Mise à jour : $(date '+%H:%M:%S')</small></p>
 </div></body></html>
 EOF
+mv /usr/share/nginx/html/index.html.tmp /usr/share/nginx/html/index.html
+SCRIPT
+sed -i "s/ENV_NAME/${environment}/" /usr/local/bin/render-page.sh
+chmod +x /usr/local/bin/render-page.sh
 
-# Endpoint léger pour le health check
-echo "OK" > /usr/share/nginx/html/health
+# Rafraîchissement automatique chaque minute (la base RDS peut être prête
+# quelques minutes après les instances).
+cat > /etc/systemd/system/render-page.service <<'UNIT'
+[Unit]
+Description=Genere la page de demonstration
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/render-page.sh
+UNIT
+
+cat > /etc/systemd/system/render-page.timer <<'UNIT'
+[Unit]
+Description=Rafraichit la page chaque minute
+[Timer]
+OnBootSec=10s
+OnUnitActiveSec=60s
+[Install]
+WantedBy=timers.target
+UNIT
+
+systemctl daemon-reload
+/usr/local/bin/render-page.sh
+systemctl enable --now render-page.timer

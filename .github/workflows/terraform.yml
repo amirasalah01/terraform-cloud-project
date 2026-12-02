@@ -1,10 +1,12 @@
 name: Terraform CI/CD
 
 # - Pull Request vers main  : fmt + validate + plan (dev, test, prod) -> plan publié
-# - Push sur main (protégée): plan + apply automatique de dev
+# - Push sur main            : fmt + validate + plan (dev)
 # - Déclenchement manuel     : plan/apply/destroy d'un environnement choisi ;
 #                              test et prod passent par une approbation manuelle
 #                              (GitHub Environments + "Required reviewers").
+# - Après chaque apply       : validation post-déploiement (tests HTTP sur l'ALB).
+# Aucun apply n'est automatique : il faut un déclenchement manuel depuis main.
 on:
   pull_request:
     branches: [main]
@@ -130,24 +132,21 @@ jobs:
           retention-days: 7
 
   # ------------------------------------------------------------------------ #
-  # 3. Apply : uniquement depuis main (branche protégée) ou en manuel.
+  # 3. Apply / destroy : uniquement en manuel depuis main.
   #    L'environnement GitHub "test" / "prod" impose une approbation humaine.
   # ------------------------------------------------------------------------ #
   apply:
-    name: apply (${{ matrix.environment }})
+    name: ${{ inputs.action }} (${{ inputs.environment }})
     needs: plan
     if: >-
       github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' ||
-       (github.event_name == 'workflow_dispatch' && inputs.action != 'plan'))
+      github.event_name == 'workflow_dispatch' &&
+      inputs.action != 'plan'
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        environment: ${{ github.event_name == 'workflow_dispatch' && fromJSON(format('["{0}"]', inputs.environment)) || fromJSON('["dev"]') }}
-    environment: ${{ matrix.environment }} # règles de protection GitHub
+    environment: ${{ inputs.environment }} # règles de protection GitHub
     defaults:
       run:
-        working-directory: environments/${{ matrix.environment }}
+        working-directory: environments/${{ inputs.environment }}
     steps:
       - uses: actions/checkout@v4
 
@@ -168,11 +167,48 @@ jobs:
       - name: Récupérer le plan validé
         uses: actions/download-artifact@v4
         with:
-          name: tfplan-${{ matrix.environment }}
-          path: environments/${{ matrix.environment }}
+          name: tfplan-${{ inputs.environment }}
+          path: environments/${{ inputs.environment }}
 
       - name: terraform init
         run: terraform init -input=false -backend-config="bucket=${{ vars.TF_STATE_BUCKET }}"
 
       - name: terraform apply (plan exact relu)
         run: terraform apply -input=false -lock-timeout=120s tfplan
+
+      # -------------------------------------------------------------------- #
+      # 4. Validation post-déploiement (uniquement après un apply)
+      # -------------------------------------------------------------------- #
+      - name: Validation post-déploiement
+        if: inputs.action == 'apply'
+        run: |
+          URL=$(terraform output -raw alb_url)
+          echo "URL testée : $URL"
+          PASS=0; FAIL=0
+          check() { if eval "$2"; then echo "✅ $1"; PASS=$((PASS+1)); else echo "❌ $1"; FAIL=$((FAIL+1)); fi; }
+
+          # Attente que les instances passent Healthy (10 min max)
+          for i in $(seq 1 60); do
+            [ "$(curl -s -o /dev/null -w '%{http_code}' "$URL/health")" = "200" ] && break
+            echo "Attente des instances ($i/60)..."; sleep 10
+          done
+
+          check "Health check /health répond 200" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$URL/health")" = "200" ]'
+          check "Page d accueil répond 200" '[ "$(curl -s -o /dev/null -w "%{http_code}" "$URL/")" = "200" ]'
+          check "Page affiche le projet" 'curl -s "$URL/" | grep -q "Terraform Cloud Project"'
+          check "Page affiche l environnement" 'curl -s "$URL/" | grep -q "${{ inputs.environment }}"'
+
+          HOSTS=$(for i in $(seq 1 12); do curl -s "$URL/" | grep -o "i-[0-9a-f]\{8,\}" | head -1; done | sort -u | wc -l)
+          check "Répartition sur plusieurs instances ($HOSTS hôtes)" '[ "$HOSTS" -ge 2 ]'
+
+          DB_HOST=$(terraform output -raw db_endpoint | cut -d: -f1)
+          check "RDS non joignable depuis Internet" '! timeout 5 bash -c "</dev/tcp/$DB_HOST/3306" 2>/dev/null'
+
+          {
+            echo "## Validation post-déploiement - ${{ inputs.environment }}"
+            echo "URL : $URL"
+            echo ""
+            echo "**Résultat : $PASS réussis / $((PASS+FAIL)) tests**"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Résultat : $PASS/$((PASS+FAIL))"
+          [ "$FAIL" -eq 0 ]
