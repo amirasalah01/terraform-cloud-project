@@ -89,18 +89,19 @@ module "load_balancer" {
 module "compute" {
   source = "../../modules/compute"
 
-  project_name          = var.project_name
-  environment           = var.environment
-  instance_type         = var.instance_type
-  app_subnet_ids        = module.network.app_subnet_ids
-  app_sg_id             = module.security.app_sg_id
-  target_group_arn      = module.load_balancer.target_group_arn
-  instance_profile_name = local.instance_profile_name
-  min_size              = var.min_size
-  max_size              = var.max_size
-  desired_capacity      = var.desired_capacity
-  detailed_monitoring   = var.environment == "prod"
-  tags                  = local.common_tags
+  project_name            = var.project_name
+  environment             = var.environment
+  instance_type           = var.instance_type
+  app_subnet_ids          = module.network.app_subnet_ids
+  app_sg_id               = module.security.app_sg_id
+  target_group_arn        = module.load_balancer.target_group_arn
+  instance_profile_name   = local.instance_profile_name
+  min_size                = var.min_size
+  max_size                = var.max_size
+  desired_capacity        = var.desired_capacity
+  detailed_monitoring     = var.environment == "prod"
+  enable_instance_refresh = var.enable_instance_refresh
+  tags                    = local.common_tags
 }
 
 module "database" {

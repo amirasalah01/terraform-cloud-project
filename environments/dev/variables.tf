@@ -158,3 +158,9 @@ variable "s3_create_bucket_with_cli" {
   type        = bool
   default     = false
 }
+
+variable "enable_instance_refresh" {
+  description = "Instance refresh de l'ASG (false en AWS Academy Learner Lab)."
+  type        = bool
+  default     = true
+}
