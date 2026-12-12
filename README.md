@@ -142,3 +142,10 @@ Prod (2 NAT, t3.small, RDS Multi-AZ db.t3.small) ≈ 210 $/mois. **Détruire dev
 | Target Group *unhealthy* | user_data en cours (≈ 2 min) ou NAT absente → vérifier route 0.0.0.0/0 |
 | `BucketNotEmpty` au destroy | `force_destroy = false` en prod : vider le bucket avant |
 | `iam:CreateRole` refusé | Learner Lab → `create_iam_role = false` |
+
+## 12. Auteur
+
+**Amira Salah** — élève ingénieure Cloud Computing & Réseaux, EPI Digital School (Sousse).
+Projet du module « Terraform et CI/CD », encadré par M. Ridha Azizi.
+
+[LinkedIn](https://www.linkedin.com/in/amira-salah-940086265) · [GitHub](https://github.com/amirasalah01)
